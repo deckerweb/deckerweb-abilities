@@ -14,7 +14,7 @@ Die Komponente wird in ein Host-Plugin eingebettet. Sie ist kein eigenständig a
 
 Quellversion **0.1.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 oder höher](LICENSE.txt).
 
-**Einsatzstand:** Die produktive Abnahme gilt für den ausdrücklich freigegebenen rein lesenden Hostvertrag. Vorschau und bestätigte Änderungen sind implementiert und dokumentiert; ihre Verwendung benötigt die Abnahme der jeweiligen Fachoperation im Host. Es gibt noch kein GitHub-Release.
+**Einsatzstand:** Die produktive Abnahme gilt für den ausdrücklich freigegebenen rein lesenden Hostvertrag. Vorschau und bestätigte Änderungen sind implementiert und dokumentiert; ihre Verwendung benötigt die Abnahme der jeweiligen Fachoperation im Host. [Download 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0).
 
 [Wiki](https://github.com/deckerweb/deckerweb-abilities/wiki) · [Repository](https://github.com/deckerweb/deckerweb-abilities) · [Dokumentation](docs/README-de.md)
 
@@ -81,7 +81,7 @@ Unter [Erste Schritte](docs/GETTING-STARTED-de.md), im [Integrationsvertrag](doc
 
 **Verbessert:** Die lokale Diagnose unterscheidet vorgesehene und registrierte REST-/MCP-Sichtbarkeit, einschließlich WPVibe-Sichtbarkeit und Registrierungskonflikten.
 
-Die Quellversion bezeichnet den Komponentenstand im Repository. Es ist kein GitHub-Release und kein Release-Download veröffentlicht. Die aktuelle produktive Abnahme gilt ausschließlich für den freigegebenen rein lesenden Hostvertrag; dokumentierte Schreibverfahren benötigen eine konkrete Host-Abnahme.
+Die Quellversion bezeichnet den Komponentenstand im Repository. [Release 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0) enthält Runtime und Entwicklerkit. Die aktuelle produktive Abnahme gilt ausschließlich für den freigegebenen rein lesenden Hostvertrag; dokumentierte Schreibverfahren benötigen eine konkrete Host-Abnahme.
 
 ## Zum Projekt
 
