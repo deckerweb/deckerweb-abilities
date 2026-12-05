@@ -1,0 +1,17 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+.page-header {
+  color: #fff;
+  background-color: #0c4bdc;
+  background-image: linear-gradient(120deg, #0c4bdc, #732cff);
+}
+.main-content h1, .main-content h2, .main-content h3,
+.main-content h4, .main-content h5, .main-content h6 {
+  font-weight: 700;
+  color: #3020b8;
+}
+a { color: #263fbc; }
+a:focus-visible { outline: 3px solid #3020b8; outline-offset: 3px; }

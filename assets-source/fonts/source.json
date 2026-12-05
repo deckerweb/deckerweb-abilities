@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://github.com/google/fonts/blob/main/ofl/nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf",
+    "git_blob_sha": "ccc8565733e7d037ede2c9cc971ceb6375e28733",
+    "sha256": "f934d7142fb4784bf828da485b7dcbd90c0c80d514e9d49a5da0ed3a1ae2491d"
+  },
+  {
+    "url": "https://github.com/google/fonts/blob/main/ofl/nunitosans/OFL.txt",
+    "git_blob_sha": "2ae17359801c71b7b568854b98f73969ad822474",
+    "sha256": "efbb0c9e864cef973982d9a17567e6be5c3d1759695574586f3f18c7ecca064b"
+  },
+  {
+    "url": "https://github.com/google/fonts/blob/main/ofl/nunitosans/DESCRIPTION.en_us.html",
+    "git_blob_sha": "0fbef87f48787fba7c2b3bae6781fef17c6fbe1e",
+    "sha256": "6f20ad7f07c3fae6f8aacedfd1ce16271c46ddd7b3f0de30051b1e603a3b77b8"
+  },
+  {
+    "url": "https://github.com/google/fonts/blob/main/ofl/nunitosans/METADATA.pb",
+    "git_blob_sha": "6adcc91db706529c6006ba8e559b82f41dea30f8",
+    "sha256": "b60c93a2cdadb477316d22d22c8d43fa957899a4e4fe75cbb2b9e39e03c5e96e"
+  }
+]

@@ -1,0 +1,17 @@
+# Documentation
+
+[Deutsch](README-de.md)
+
+Shared WordPress Abilities for explicitly authorized plugin functions.
+
+Start with Getting started to use a host; read the integration contract when building one.
+
+- [Getting started](GETTING-STARTED.md)
+- [Reads, previews and confirmed changes](USAGE.md)
+- [Questions by topic](FAQ.md)
+- [Integration contract](INTEGRATION.md)
+- [Connections and diagnostics](TRANSPORTS.md)
+- [Troubleshooting](TROUBLESHOOTING.md)
+- [Changelog](CHANGELOG.md)
+
+[Repository](https://github.com/deckerweb/deckerweb-abilities) · [Wiki](https://github.com/deckerweb/deckerweb-abilities/wiki)

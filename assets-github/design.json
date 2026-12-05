@@ -1,0 +1,16 @@
+{
+  "font": "Nunito Sans",
+  "font_license": "SIL OFL 1.1",
+  "banner_size": [
+    1280,
+    640
+  ],
+  "icon_sizes": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "svg_text": "outlines",
+  "external_resources": false
+}
