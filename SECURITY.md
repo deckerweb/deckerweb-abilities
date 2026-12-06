@@ -8,6 +8,6 @@ Include the component and host versions, WordPress/PHP versions, the affected op
 
 For a host-specific permission or domain-action issue, use that host's established private security channel as well. A host owns its capabilities, target validation, mutation and recovery logic. This component does not isolate malicious PHP running inside the same WordPress process.
 
-Version 0.1.0 is the source version in this repository. No GitHub release has been published. The production acceptance described in the documentation is limited to the approved read-only host contract; implemented preview/write mechanisms do not imply acceptance of arbitrary integrations.
+Version 0.1.0 is the source version in this repository. [Release 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0) is available. The production acceptance described in the documentation is limited to the approved read-only host contract; implemented preview/write mechanisms do not imply acceptance of arbitrary integrations.
 
 For non-sensitive bugs use [Issues](https://github.com/deckerweb/deckerweb-abilities/issues); usage questions belong in [Discussions](https://github.com/deckerweb/deckerweb-abilities/discussions).
