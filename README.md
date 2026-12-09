@@ -39,6 +39,8 @@ Website operators: inspect the host AI/assistant settings and enable only the in
 - [Reads, previews and confirmed changes](docs/USAGE.md)
 - [Questions by topic](docs/FAQ.md)
 - [Integration contract](docs/INTEGRATION.md)
+- [Existing site settings](docs/SETTINGS-ADAPTER.md)
+- [Host integration and acceptance](docs/HOST-ACCEPTANCE.md)
 - [Connections and diagnostics](docs/TRANSPORTS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Changelog](docs/CHANGELOG.md)
@@ -90,6 +92,8 @@ Developed and maintained by David Decker – DECKERWEB. The shared foundation ke
 ## Help and security
 
 Report security problems [privately](SECURITY.md). Use [Issues](https://github.com/deckerweb/deckerweb-abilities/issues) for non-sensitive bugs and [Discussions](https://github.com/deckerweb/deckerweb-abilities/discussions) for questions.
+
+[Newsletter](https://deckerwebplugins.com/newsletter/?source=deckerweb-abilities&platform=github&lang=en)
 
 Support this work: [Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb).
 

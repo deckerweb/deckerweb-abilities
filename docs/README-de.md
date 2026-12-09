@@ -10,6 +10,8 @@ Für die Websitebedienung mit „Erste Schritte“ beginnen; für einen eigenen 
 - [Lesen, Vorschau und bestätigte Änderungen](USAGE-de.md)
 - [Fragen nach Themen](FAQ-de.md)
 - [Integrationsvertrag](INTEGRATION-de.md)
+- [Bestehende Website-Einstellungen](SETTINGS-ADAPTER-de.md)
+- [Hostintegration und Abnahme](HOST-ACCEPTANCE-de.md)
 - [Verbindungen und Diagnose](TRANSPORTS-de.md)
 - [Probleme lösen](TROUBLESHOOTING-de.md)
 - [Änderungen](CHANGELOG-de.md)

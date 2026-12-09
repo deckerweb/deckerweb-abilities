@@ -39,6 +39,8 @@ Websitebetreiber: KI-/Assistenzfreigabe im Host prüfen und nur die benötigte L
 - [Lesen, Vorschau und bestätigte Änderungen](docs/USAGE-de.md)
 - [Fragen nach Themen](docs/FAQ-de.md)
 - [Integrationsvertrag](docs/INTEGRATION-de.md)
+- [Bestehende Website-Einstellungen](docs/SETTINGS-ADAPTER-de.md)
+- [Hostintegration und Abnahme](docs/HOST-ACCEPTANCE-de.md)
 - [Verbindungen und Diagnose](docs/TRANSPORTS-de.md)
 - [Probleme lösen](docs/TROUBLESHOOTING-de.md)
 - [Änderungen](docs/CHANGELOG-de.md)
@@ -90,6 +92,8 @@ Entwickelt und gepflegt von David Decker – DECKERWEB. Die gemeinsame Grundlage
 ## Hilfe und Sicherheit
 
 Sicherheitsprobleme bitte [privat melden](SECURITY-de.md). Für nicht vertrauliche Fehler stehen [Issues](https://github.com/deckerweb/deckerweb-abilities/issues) bereit, für Fragen [Discussions](https://github.com/deckerweb/deckerweb-abilities/discussions).
+
+[Newsletter](https://deckerwebplugins.com/newsletter/?source=deckerweb-abilities&platform=github&lang=de)
 
 Unterstützung: [Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb).
 
