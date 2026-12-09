@@ -32,14 +32,14 @@ def mo(values):
  return struct.pack('<7I',0x950412de,0,len(keys),28,28+8*len(keys),0,0)+b''.join(struct.pack('<2I',*x) for x in ot+tt)+ids+strs
 for loc in ['en_US','de_DE','de_DE_formal']:
  vals={s:('' if loc=='en_US' else m[loc][s]) for s in m['en_US'].values()}
- header='Project-Id-Version: deckerweb Abilities 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: '+loc+'\n'
+ header='Project-Id-Version: deckerweb Abilities 0.2.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: '+loc+'\n'
  entries=['msgid ""','msgstr '+q(header),'']
  for s,t in vals.items():entries+=['msgid '+q(s),'msgstr '+q(t),'']
  (out/(a.domain+('.pot' if loc=='en_US' else '-'+loc+'.po'))).write_text('\n'.join(entries))
  if loc!='en_US':
   (out/(a.domain+'-'+loc+'.mo')).write_bytes(mo({'':header,**vals}))
   quote=lambda s:"'"+s.replace("\\","\\\\").replace("'","\\'")+"'"
-  data=["<?php", "/** Host-owned WordPress translation catalog. */", "return array(", " 'project-id-version' => 'deckerweb Abilities 0.1.0',", " 'language' => "+quote(loc)+",", " 'plural-forms' => 'nplurals=2; plural=(n != 1);',", " 'messages' => array("]
+  data=["<?php", "/** Host-owned WordPress translation catalog. */", "return array(", " 'project-id-version' => 'deckerweb Abilities 0.2.0',", " 'language' => "+quote(loc)+",", " 'plural-forms' => 'nplurals=2; plural=(n != 1);',", " 'messages' => array("]
   data += ['  '+quote(s)+' => '+quote(t)+',' for s,t in vals.items()]
   data += [" ),", ");", ""]
   (out/(a.domain+'-'+loc+'.l10n.php')).write_text('\n'.join(data))

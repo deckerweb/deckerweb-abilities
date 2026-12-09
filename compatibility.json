@@ -1,16 +1,16 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "protocol": 1,
   "requires_php": "8.2",
   "requires_wp": "6.9",
   "hashes": {
     "assets/confirmation.css": "13a9602ee15428694a19c32ca94bd537ad7c23c5313d6275928613e0c4e41828",
-    "runtime.php": "70ab8977da044db76caca1a2737224dfff78fa0ed08628cb4c2d79713ad16ebf",
-    "src/AtomicOption.php": "1beed22e69551117835f0c30845b08028ad0d24f236ca595931bd3f3c8fc078f",
-    "src/Confirmation.php": "86744253d286c30e3ffb7130a7b849acd3d66fa2b73c593ee20d07ac9c36136b",
-    "src/Data.php": "30b43c3afcc936b4a2a1d9e5ede54b0c2dd9b573feb82042208143261cb59b39",
-    "src/Messages.php": "4a28d8c4fb5c66ea040600244e3d4b0764920a05684c73fbfa9d5ad262c1de54",
-    "src/Runtime.php": "beac8cd634eaf7828642ffce5f108f10f7fb58205d513a0cd32c0e6f7debfc07",
-    "src/Store.php": "6c27b90f47bafc8c34781fee28fe70e0f23c52141f1b982fe886ea45e8b4e276"
+    "runtime.php": "0a47a370d117032d20fa5775a50868370e9757c517c2d214bd5b3c61ea6f1838",
+    "src/AtomicOption.php": "4fef403d60f54475ca16f850ba4fcc865e3f1b7cbd5afe85df2ea46f01422c19",
+    "src/Confirmation.php": "3bf9b733509c3d8c727479877825bfebc82dc866360b7dba031aafce20acebef",
+    "src/Data.php": "7cf1676d35a164ed4b4f4bfb97bb5b1f16d1d5c72325e38342f7dcbc4d36be8b",
+    "src/Messages.php": "2ac0e3b502b870258ae57b71818df1663299edc84cd1042ec37486b6f9e82272",
+    "src/Runtime.php": "90dcbae8bac51bc9b59776fa8213932e061ccdecb972cab316e30a34031852be",
+    "src/Store.php": "e84dbf709ae659517358a5ebf01e27caec1d38d3c3a711e58bc1e560562bb4f5"
   }
 }

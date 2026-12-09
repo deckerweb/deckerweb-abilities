@@ -1,11 +1,11 @@
 <?php
 /** Shared ability execution. Copyright 2026 David Decker – DECKERWEB. SPDX-License-Identifier: GPL-2.0-or-later */
-namespace Deckerweb\Abilities\V0_1_0;
+namespace Deckerweb\Abilities\V0_2_0;
 defined( 'ABSPATH' ) || exit;
 
 /** Owns definitions and proposal state machines; the host owns all domain decisions and mutations. */
 final class Runtime {
-	public const VERSION = '0.1.0';
+	public const VERSION = '0.2.0';
 	private array $hosts = array();
 	private array $definitions = array();
 	private array $routes = array();
@@ -101,6 +101,9 @@ final class Runtime {
 			$apply = $route !== $name;
 			$result_route = $route === $name . '-result';
 			$input = $apply ? self::apply_schema() : $d['input_schema'];
+			// Native GET requests cannot encode an empty object with bracket query parameters.
+			// Default only the one valid empty object; required inputs and explicit defaults stay intact.
+			if ( ! $apply && 'write' !== $d['mode'] && 'object' === ( $input['type'] ?? null ) && false === ( $input['additionalProperties'] ?? null ) && empty( $input['properties'] ) && empty( $input['required'] ) && ! array_key_exists( 'default', $input ) ) { $input['default'] = array(); }
 			$output = 'write' === $d['mode'] ? array( 'type' => 'object' ) : $d['output_schema'];
 			$result = wp_register_ability( $route, array(
 				'label' => $d['label'] . ( $apply ? ' · ' . $this->text( $d['host'], $result_route ? 'result_label' : 'apply' ) : '' ),

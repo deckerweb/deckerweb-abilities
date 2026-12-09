@@ -1,6 +1,6 @@
 <?php
 /** Compare-and-swap helper. Copyright 2026 David Decker – DECKERWEB. SPDX-License-Identifier: GPL-2.0-or-later */
-namespace Deckerweb\Abilities\V0_1_0;
+namespace Deckerweb\Abilities\V0_2_0;
 defined( 'ABSPATH' ) || exit;
 
 /** Supports a host-owned single-option mutation with binary stale-state protection. */

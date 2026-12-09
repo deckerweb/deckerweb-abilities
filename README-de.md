@@ -12,7 +12,7 @@ deckerweb Abilities verbindet klar definierte Pluginfunktionen mit der nativen W
 
 Die Komponente wird in ein Host-Plugin eingebettet. Sie ist kein eigenständig aktivierbares Plugin, kein KI-Provider und kein zusätzlicher MCP-Server.
 
-Quellversion **0.1.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 oder höher](LICENSE.txt).
+Quellversion **0.2.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 oder höher](LICENSE.txt).
 
 **Einsatzstand:** Die produktive Abnahme gilt für den ausdrücklich freigegebenen rein lesenden Hostvertrag. Vorschau und bestätigte Änderungen sind implementiert und dokumentiert; ihre Verwendung benötigt die Abnahme der jeweiligen Fachoperation im Host. [Download 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0).
 
@@ -77,6 +77,16 @@ Nein. Sie gilt nur für den konkreten Vorschlag; ein getrennter Aufruf wendet ih
 Unter [Erste Schritte](docs/GETTING-STARTED-de.md), im [Integrationsvertrag](docs/INTEGRATION-de.md) und in [Fragen nach Themen](docs/FAQ-de.md).
 
 ## Änderungen
+
+### 0.2.0
+
+**Neu:** Gemeinsamer Bericht zum Website-Zustand mit berechtigungsabhängigen Hostdetails und kopierbarer lokaler Diagnose.
+
+**Neu:** Feste Website-Einstellungsintegration für Lesen, reine Vorschau und bestätigte Änderungen.
+
+**Verbessert:** Der Hostübersetzungsexport enthält deutsche PHP-Kataloge und gemeinsame Diagnosebeschriftungen.
+
+**Verbessert:** Native Leseanfragen ohne Eingabefelder erhalten den passenden Standardwert für ein leeres Objekt.
 
 ### 0.1.0
 

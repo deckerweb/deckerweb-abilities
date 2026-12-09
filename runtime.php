@@ -5,5 +5,5 @@ foreach ( array( 'Data', 'Messages', 'Store', 'AtomicOption', 'Runtime', 'Confir
 	require_once __DIR__ . '/src/' . $ddwa_class . '.php';
 }
 unset( $ddwa_class );
-/** @return \Deckerweb\Abilities\V0_1_0\Runtime Independent elected runtime. */
-return static function () { return new \Deckerweb\Abilities\V0_1_0\Runtime(); };
+/** @return \Deckerweb\Abilities\V0_2_0\Runtime Independent elected runtime. */
+return static function () { return new \Deckerweb\Abilities\V0_2_0\Runtime(); };

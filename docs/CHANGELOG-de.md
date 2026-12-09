@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) · [Dokumentation](README-de.md)
 
+## 0.2.0
+
+**Neu:** Gemeinsamer Bericht zum Website-Zustand mit berechtigungsabhängigen Hostdetails und kopierbarer lokaler Diagnose.
+
+**Neu:** Feste Website-Einstellungsintegration für Lesen, reine Vorschau und bestätigte Änderungen.
+
+**Verbessert:** Der Hostübersetzungsexport enthält deutsche PHP-Kataloge und gemeinsame Diagnosebeschriftungen.
+
+**Verbessert:** Native Leseanfragen ohne Eingabefelder erhalten den passenden Standardwert für ein leeres Objekt.
+
 ## 0.1.0
 
 **Neu:** Gemeinsame native Ability-Registrierung und Autorisierung für Lesen, reine Vorschauen und getrennt bestätigte Änderungen. Hostgebundene Übersetzungen und Integrationsbeispiele.

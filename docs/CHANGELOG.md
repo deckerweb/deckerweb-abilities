@@ -2,6 +2,16 @@
 
 [Deutsch](CHANGELOG-de.md) · [Documentation](README.md)
 
+## 0.2.0
+
+**New:** Shared Site Health report with permission-aware host details and copyable local diagnostics.
+
+**New:** Fixed site-settings integration for reads, pure previews and confirmed changes.
+
+**Improved:** Host translation exports include German PHP catalogs and shared diagnostic labels.
+
+**Improved:** Native read requests without input fields receive the matching empty-object default.
+
 ## 0.1.0
 
 **New:** Shared native ability registration and authorization for reads, pure previews and separately confirmed changes. Host-bound translations and integration examples.

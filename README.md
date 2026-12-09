@@ -12,7 +12,7 @@ deckerweb Abilities connects clearly defined plugin functions to the native Word
 
 It is embedded in a host plugin. It is not a standalone plugin to activate, an AI provider or an additional MCP server.
 
-Source version **0.1.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or later](LICENSE.txt).
+Source version **0.2.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or later](LICENSE.txt).
 
 **Use status:** Production acceptance covers the explicitly approved read-only host contract. Preview and confirmed-change mechanisms are implemented and documented; using them requires acceptance of the concrete host operation. [Download 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0).
 
@@ -77,6 +77,16 @@ No. It applies to one exact proposal. A separate call applies it after fresh che
 Start with [Getting started](docs/GETTING-STARTED.md), the [integration contract](docs/INTEGRATION.md) and [questions by topic](docs/FAQ.md).
 
 ## Changelog
+
+### 0.2.0
+
+**New:** Shared Site Health report with permission-aware host details and copyable local diagnostics.
+
+**New:** Fixed site-settings integration for reads, pure previews and confirmed changes.
+
+**Improved:** Host translation exports include German PHP catalogs and shared diagnostic labels.
+
+**Improved:** Native read requests without input fields receive the matching empty-object default.
 
 ### 0.1.0
 
