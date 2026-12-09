@@ -12,6 +12,7 @@ Start with Getting started to use a host; read the integration contract when bui
 - [Integration contract](INTEGRATION.md)
 - [Existing site settings](SETTINGS-ADAPTER.md)
 - [Host integration and acceptance](HOST-ACCEPTANCE.md)
+- [Site Health and host translations](SITE-HEALTH.md)
 - [Connections and diagnostics](TRANSPORTS.md)
 - [Troubleshooting](TROUBLESHOOTING.md)
 - [Changelog](CHANGELOG.md)

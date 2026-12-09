@@ -4,8 +4,8 @@ from pathlib import Path
 import json,re,argparse
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--wiki-dir',type=Path);args=parser.parse_args()
 root=Path(__file__).resolve().parents[1];content=json.loads((root/'documentation/content.json').read_text());repo='https://github.com/deckerweb/deckerweb-abilities';pages=content['pages']
-names={'GETTING-STARTED':'Getting-started','USAGE':'Usage','FAQ':'FAQ','INTEGRATION':'Integration','SETTINGS-ADAPTER':'Settings-adapter','HOST-ACCEPTANCE':'Host-acceptance','TRANSPORTS':'Connections','TROUBLESHOOTING':'Troubleshooting','CHANGELOG':'Changelog'}
-order=['GETTING-STARTED','USAGE','FAQ','INTEGRATION','SETTINGS-ADAPTER','HOST-ACCEPTANCE','TRANSPORTS','TROUBLESHOOTING','CHANGELOG']
+names={'GETTING-STARTED':'Getting-started','USAGE':'Usage','FAQ':'FAQ','INTEGRATION':'Integration','SETTINGS-ADAPTER':'Settings-adapter','HOST-ACCEPTANCE':'Host-acceptance','SITE-HEALTH':'Site-health','TRANSPORTS':'Connections','TROUBLESHOOTING':'Troubleshooting','CHANGELOG':'Changelog'}
+order=['GETTING-STARTED','USAGE','FAQ','INTEGRATION','SETTINGS-ADAPTER','HOST-ACCEPTANCE','SITE-HEALTH','TRANSPORTS','TROUBLESHOOTING','CHANGELOG']
 for key,item in pages.items():
  for lang,values in item.items():
   de=lang=='de';suffix='-de'if de else '';other=key+'.md'if de else key+'-de.md'

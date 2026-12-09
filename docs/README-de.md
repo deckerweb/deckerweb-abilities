@@ -12,6 +12,7 @@ Für die Websitebedienung mit „Erste Schritte“ beginnen; für einen eigenen 
 - [Integrationsvertrag](INTEGRATION-de.md)
 - [Bestehende Website-Einstellungen](SETTINGS-ADAPTER-de.md)
 - [Hostintegration und Abnahme](HOST-ACCEPTANCE-de.md)
+- [Website-Zustand und Hostübersetzungen](SITE-HEALTH-de.md)
 - [Verbindungen und Diagnose](TRANSPORTS-de.md)
 - [Probleme lösen](TROUBLESHOOTING-de.md)
 - [Änderungen](CHANGELOG-de.md)

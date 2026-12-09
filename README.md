@@ -41,6 +41,7 @@ Website operators: inspect the host AI/assistant settings and enable only the in
 - [Integration contract](docs/INTEGRATION.md)
 - [Existing site settings](docs/SETTINGS-ADAPTER.md)
 - [Host integration and acceptance](docs/HOST-ACCEPTANCE.md)
+- [Site Health and host translations](docs/SITE-HEALTH.md)
 - [Connections and diagnostics](docs/TRANSPORTS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Changelog](docs/CHANGELOG.md)

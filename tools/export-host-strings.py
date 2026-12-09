@@ -8,6 +8,10 @@ root=Path(__file__).resolve().parents[1];src=root/'development/deckerweb-abiliti
 if not src.exists():src=root/'component/messages.json'
 if not src.exists():src=root/'messages.json'
 m=json.loads(src.read_text())
+health=src.parent/'integration/site-health-messages.json'
+if health.exists():
+ extra=json.loads(health.read_text())
+ for loc,values in extra.items():m[loc].update({('site_health_'+k if loc=='en_US' else k):v for k,v in values.items()})
 if a.include_sample_admin:
  extra=json.loads((src.parent/'examples/admin-messages.json').read_text())
  for loc,values in extra.items():m[loc].update({('sample_'+k if loc=='en_US' else k):v for k,v in values.items()})
@@ -32,5 +36,11 @@ for loc in ['en_US','de_DE','de_DE_formal']:
  entries=['msgid ""','msgstr '+q(header),'']
  for s,t in vals.items():entries+=['msgid '+q(s),'msgstr '+q(t),'']
  (out/(a.domain+('.pot' if loc=='en_US' else '-'+loc+'.po'))).write_text('\n'.join(entries))
- if loc!='en_US':(out/(a.domain+'-'+loc+'.mo')).write_bytes(mo({'':header,**vals}))
+ if loc!='en_US':
+  (out/(a.domain+'-'+loc+'.mo')).write_bytes(mo({'':header,**vals}))
+  quote=lambda s:"'"+s.replace("\\","\\\\").replace("'","\\'")+"'"
+  data=["<?php", "/** Host-owned WordPress translation catalog. */", "return array(", " 'project-id-version' => 'deckerweb Abilities 0.1.0',", " 'language' => "+quote(loc)+",", " 'plural-forms' => 'nplurals=2; plural=(n != 1);',", " 'messages' => array("]
+  data += ['  '+quote(s)+' => '+quote(t)+',' for s,t in vals.items()]
+  data += [" ),", ");", ""]
+  (out/(a.domain+'-'+loc+'.l10n.php')).write_text('\n'.join(data))
 print('Host domain resources exported:',a.domain)

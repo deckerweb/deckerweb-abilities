@@ -15,7 +15,7 @@ def main():
     manifest=json.loads((root/'compatibility.json').read_text())
     runtime=['bootstrap.php','compatibility.json','LICENSE.txt',*manifest['hashes']]
     names=set(runtime+['README.md','README-de.md','SECURITY.md','SECURITY-de.md','messages.json','tools/export-host-strings.py','tools/check-host.php'])
-    for folder,patterns in [('docs',['*.md']),('integration',['*.php']),('examples',['*.php','*.json'])]:
+    for folder,patterns in [('docs',['*.md']),('integration',['*.php','*.json']),('examples',['*.php','*.json'])]:
         for pattern in patterns:
             names.update(str(p.relative_to(root)) for p in (root/folder).glob(pattern) if p.is_file())
     for name,digest in manifest['hashes'].items():

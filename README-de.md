@@ -41,6 +41,7 @@ Websitebetreiber: KI-/Assistenzfreigabe im Host prüfen und nur die benötigte L
 - [Integrationsvertrag](docs/INTEGRATION-de.md)
 - [Bestehende Website-Einstellungen](docs/SETTINGS-ADAPTER-de.md)
 - [Hostintegration und Abnahme](docs/HOST-ACCEPTANCE-de.md)
+- [Website-Zustand und Hostübersetzungen](docs/SITE-HEALTH-de.md)
 - [Verbindungen und Diagnose](docs/TRANSPORTS-de.md)
 - [Probleme lösen](docs/TROUBLESHOOTING-de.md)
 - [Änderungen](docs/CHANGELOG-de.md)
