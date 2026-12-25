@@ -1,11 +1,11 @@
 <?php
 /** Shared ability execution. Copyright 2026 David Decker – DECKERWEB. SPDX-License-Identifier: GPL-2.0-or-later */
-namespace Deckerweb\Abilities\V0_2_0;
+namespace Deckerweb\Abilities\V0_3_0;
 defined( 'ABSPATH' ) || exit;
 
 /** Owns definitions and proposal state machines; the host owns all domain decisions and mutations. */
 final class Runtime {
-	public const VERSION = '0.2.0';
+	public const VERSION = '0.3.0';
 	private array $hosts = array();
 	private array $definitions = array();
 	private array $routes = array();
@@ -27,8 +27,8 @@ final class Runtime {
 		if ( $this->prepared || ! is_string( $id ) || ! preg_match( '/^[a-z0-9-]{1,80}$/D', $id ) || ( $host['contract'] ?? 0 ) !== 1 ) { return false; }
 		if ( isset( $this->hosts[$id] ) || isset( $this->blocked[$id] ) ) { unset( $this->hosts[$id] ); $this->blocked[$id] = true; return false; }
 		if ( isset( $host['requires'] ) ) {
-			if ( ! is_array( $host['requires'] ) || ! array_is_list( $host['requires'] ) || count( $host['requires'] ) > 3 ) { return false; }
-			foreach ( $host['requires'] as $feature ) { if ( ! is_string( $feature ) || ! in_array( $feature, array( 'read', 'preview', 'confirmed-apply' ), true ) ) { return false; } }
+			if ( ! is_array( $host['requires'] ) || ! array_is_list( $host['requires'] ) || count( $host['requires'] ) > 5 ) { return false; }
+			foreach ( $host['requires'] as $feature ) { if ( ! is_string( $feature ) || ! in_array( $feature, array( 'read', 'preview', 'confirmed-apply', 'agent-writes', 'chat-confirmation' ), true ) ) { return false; } }
 		}
 		foreach ( array( 'definitions', 'enabled', 'authorize', 'authorize_target', 'translate' ) as $key ) { if ( ! is_callable( $host[$key] ?? null ) ) { return false; } }
 		$this->hosts[$id] = $host;
@@ -77,6 +77,7 @@ final class Runtime {
 	 */
 	private function valid_definition( array $d ): bool {
 		if ( ! in_array( $d['mode'] ?? '', array( 'read', 'preview', 'write' ), true ) || ! is_string( $d['label'] ?? null ) || ! is_string( $d['description'] ?? null ) || ! is_array( $d['input_schema'] ?? null ) || ! is_array( $d['output_schema'] ?? null ) || ! is_callable( $d['resolve'] ?? null ) || ! is_bool( $d['rest'] ?? null ) || ! is_bool( $d['mcp'] ?? null ) ) { return false; }
+		if ( isset( $d['confirmation'] ) && ! in_array( $d['confirmation'], array( 'browser', 'agent', 'chat' ), true ) ) { return false; }
 		if ( 'write' !== $d['mode'] ) { return is_callable( $d['execute'] ?? null ); }
 		foreach ( array( 'plan', 'revision', 'commit', 'recover' ) as $callback ) { if ( ! is_callable( $d[$callback] ?? null ) ) { return false; } }
 		return is_array( $d['payload_schema'] ?? null ) && is_string( $d['contract_version'] ?? null ) && strlen( $d['contract_version'] ) <= 80;
@@ -101,13 +102,14 @@ final class Runtime {
 			$apply = $route !== $name;
 			$result_route = $route === $name . '-result';
 			$input = $apply ? self::apply_schema() : $d['input_schema'];
+			if ( $apply && ! $result_route && 'chat' === ( $d['confirmation'] ?? 'browser' ) ) { $input['properties']['confirm_token'] = array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$' ); }
 			// Native GET requests cannot encode an empty object with bracket query parameters.
 			// Default only the one valid empty object; required inputs and explicit defaults stay intact.
 			if ( ! $apply && 'write' !== $d['mode'] && 'object' === ( $input['type'] ?? null ) && false === ( $input['additionalProperties'] ?? null ) && empty( $input['properties'] ) && empty( $input['required'] ) && ! array_key_exists( 'default', $input ) ) { $input['default'] = array(); }
 			$output = 'write' === $d['mode'] ? array( 'type' => 'object' ) : $d['output_schema'];
 			$result = wp_register_ability( $route, array(
 				'label' => $d['label'] . ( $apply ? ' · ' . $this->text( $d['host'], $result_route ? 'result_label' : 'apply' ) : '' ),
-				'description' => $d['description'] . ( 'write' === $d['mode'] ? ' ' . $this->text( $d['host'], $result_route ? 'result_description' : ( $apply ? 'apply_description' : 'proposal_description' ) ) : '' ), 'category' => $d['host'], 'input_schema' => $input, 'output_schema' => $output,
+				'description' => $d['description'] . ( 'write' === $d['mode'] ? ' ' . $this->text( $d['host'], $result_route ? 'result_description' : ( ( 'browser' === ( $d['confirmation'] ?? 'browser' ) ? '' : $d['confirmation'] . '_' ) . ( $apply ? 'apply_description' : 'proposal_description' ) ) ) : '' ), 'category' => $d['host'], 'input_schema' => $input, 'output_schema' => $output,
 				'permission_callback' => fn( $input = null ) => $this->permission( $route ),
 				'execute_callback' => fn( $input = null ) => $this->execute( $route, $input ),
 				'meta' => array( 'public' => false, 'show_in_rest' => $d['rest'], 'mcp' => array( 'public' => $d['mcp'] ), 'annotations' => array( 'readonly' => ! $result_route && 'write' !== $d['mode'], 'destructive' => $apply && ! $result_route, 'idempotent' => $apply || 'write' !== $d['mode'] ) ),
@@ -144,7 +146,7 @@ final class Runtime {
 				$exposure[$route] = array( 'registered' => null !== $ability, 'rest' => $rest, 'mcp' => $mcp, 'wpvibe' => $rest || $mcp );
 			}
 			// Legacy rest/mcp fields remain declarations; filtered metadata is separate.
-			$catalog[] = array( 'name' => $name, 'label' => $d['label'], 'description' => $d['description'], 'mode' => $d['mode'], 'rest' => $d['rest'], 'mcp' => $d['mcp'], 'grants' => $grants, 'effective_exposure' => $exposure );
+			$catalog[] = array( 'name' => $name, 'label' => $d['label'], 'description' => $d['description'], 'mode' => $d['mode'], 'confirmation_mode' => $d['confirmation'] ?? 'browser', 'agent_authorized' => 'write' === $d['mode'] && $this->agent_allowed( $name, $this->context() ), 'rest' => $d['rest'], 'mcp' => $d['mcp'], 'grants' => $grants, 'effective_exposure' => $exposure );
 		}
 		return array( 'component_version' => self::VERSION, 'site' => get_current_blog_id(), 'abilities_available' => function_exists( 'wp_register_ability' ),
 			'mcp_adapter' => array( 'loaded' => defined( 'WP_MCP_VERSION' ), 'version' => defined( 'WP_MCP_VERSION' ) ? WP_MCP_VERSION : null, 'endpoint' => rest_url( 'mcp/mcp-adapter-default-server' ) ),
@@ -191,7 +193,9 @@ final class Runtime {
 		$this->prepare();
 		$name = $this->routes[$route] ?? ''; $d = $this->definitions[$name] ?? null;
 		if ( ! $d ) { return $this->error( '', 'rest_forbidden', 403 ); }
-		return $this->gate( $name, $route === $name . '-result' ? 'recover' : ( $route !== $name ? 'apply' : $d['mode'] ), $this->context() );
+		$gate = $this->gate( $name, $route === $name . '-result' ? 'recover' : ( $route !== $name ? 'apply' : $d['mode'] ), $this->context() );
+		if ( true === $gate && 'write' === $d['mode'] && 'browser' !== ( $d['confirmation'] ?? 'browser' ) && ! $this->agent_allowed( $name, $this->context() ) ) { return $this->error( $d['host'], 'rest_forbidden', 403 ); }
+		return $gate;
 	}
 	/**
 	 * Check the current principal, independent host grant and operation capability.
@@ -234,14 +238,17 @@ final class Runtime {
 		try {
 			$this->refresh(); $context = $this->context();
 			$gate = $this->gate( $name, $phase, $context ); if ( is_wp_error( $gate ) ) { return $gate; }
-			if ( ! Data::valid( $input, in_array( $phase, array( 'apply', 'recover' ), true ) ? self::apply_schema() : $d['input_schema'] ) ) { return $this->error( $host, 'rest_invalid_param', 400 ); }
+			if ( 'write' === $d['mode'] && 'browser' !== ( $d['confirmation'] ?? 'browser' ) && ! $this->agent_allowed( $name, $context ) ) { return $this->error( $host, 'rest_forbidden', 403 ); }
+			$schema = in_array( $phase, array( 'apply', 'recover' ), true ) ? self::apply_schema() : $d['input_schema'];
+			if ( 'apply' === $phase && 'chat' === ( $d['confirmation'] ?? 'browser' ) ) { $schema['properties']['confirm_token'] = array( 'type' => 'string', 'pattern' => '^[a-f0-9]{64}$' ); }
+			if ( ! Data::valid( $input, $schema ) ) { return $this->error( $host, 'rest_invalid_param', 400 ); }
 			if ( 'recover' === $phase ) {
 				$r = $this->load( $input['proposal_id'], 'recover' );
 				if ( is_wp_error( $r ) ) { return $r; }
 				if ( $r['binding']['ability'] !== $name ) { return $this->error( $host, 'rest_forbidden', 403 ); }
 				return $this->result( $input['proposal_id'], $input['request_id'] );
 			}
-			if ( 'apply' === $phase ) { return $this->apply( $name, $input['proposal_id'], $input['request_id'] ); }
+			if ( 'apply' === $phase ) { return $this->apply( $name, $input['proposal_id'], $input['request_id'], $input['confirm_token'] ?? '' ); }
 			$target = ( $d['resolve'] )( $input, $context );
 			if ( ! is_string( $target ) || '' === $target || strlen( $target ) > 190 ) { return $this->error( $host, 'rest_invalid_param', 400 ); }
 			$gate = $this->target_gate( $name, $phase, $target, $context ); if ( is_wp_error( $gate ) ) { return $gate; }
@@ -271,11 +278,17 @@ final class Runtime {
 		if ( $this->context() !== $context || $revision !== ( $d['revision'] )( $target, $context ) ) { return $this->error( $host, 'ddwa_conflict', 409 ); }
 		if ( ! $this->store->reserve( $host, $context['user'] ) ) { return $this->error( $host, 'ddwa_rate_limited', 429 ); }
 		$id = bin2hex( random_bytes( 32 ) );
-		$immutable = array( 'binding' => $context + array( 'host' => $host, 'ability' => $name, 'contract' => $d['contract_version'], 'target' => $target ), 'revision' => $revision, 'payload' => $plan['payload'], 'view' => $plan['view'], 'expires' => time() + 600 );
-		$record = array( 'immutable' => $immutable, 'binding' => $immutable['binding'], 'digest' => hash_hmac( 'sha256', Data::json( $immutable ), wp_salt( 'auth' ) ), 'state' => 'pending', 'request_id' => '', 'result' => null, 'retain_until' => time() + DAY_IN_SECONDS );
+		$policy = $d['confirmation'] ?? 'browser';
+		if ( 'browser' !== $policy && ! $this->agent_allowed( $name, $context ) ) { return $this->error( $host, 'rest_forbidden', 403 ); }
+		$token = 'chat' === $policy ? bin2hex( random_bytes( 32 ) ) : '';
+		$immutable = array( 'confirmation' => $policy, 'token_hash' => $token ? hash( 'sha256', $token ) : '', 'binding' => $context + array( 'host' => $host, 'ability' => $name, 'contract' => $d['contract_version'], 'target' => $target ), 'revision' => $revision, 'payload' => $plan['payload'], 'view' => $plan['view'], 'expires' => time() + 600 );
+		$record = array( 'immutable' => $immutable, 'binding' => $immutable['binding'], 'digest' => hash_hmac( 'sha256', Data::json( $immutable ), wp_salt( 'auth' ) ), 'state' => 'agent' === $policy ? 'confirmed' : 'pending', 'request_id' => '', 'result' => null, 'retain_until' => time() + DAY_IN_SECONDS );
 		if ( ! $this->store->create( $id, $record ) ) { return $this->error( $host, 'ddwa_storage_failed', 503 ); }
-		$this->observe( $host, $name, 'write', 'pending' );
-		return array( 'proposal_id' => $id, 'digest' => $record['digest'], 'expires' => $immutable['expires'], 'state' => 'pending', 'view' => $plan['view'], 'review_url' => add_query_arg( array( 'action' => 'ddwa_review_v1', 'proposal_id' => $id ), admin_url( 'admin-post.php' ) ) );
+		$this->observe( $host, $name, 'write', $record['state'] );
+		$response = array( 'proposal_id' => $id, 'digest' => $record['digest'], 'expires' => $immutable['expires'], 'state' => 'pending', 'view' => $plan['view'], 'review_url' => add_query_arg( array( 'action' => 'ddwa_review_v1', 'proposal_id' => $id ), admin_url( 'admin-post.php' ) ) );
+		if ( 'browser' !== $policy ) { unset( $response['review_url'] ); $response['state'] = $record['state']; $response['confirmation_mode'] = $policy; }
+		if ( $token ) { $response['confirm_token'] = $token; $response['next_step'] = $this->text( $host, 'chat_next_step' ); }
+		return $response;
 	}
 	/**
 	 * Validate stored integrity, binding, current grants and target rights before any disclosure.
@@ -291,6 +304,8 @@ final class Runtime {
 		if ( ! $d || 'write' !== $d['mode'] || $b !== $r['immutable']['binding'] || ! hash_equals( hash_hmac( 'sha256', Data::json( $r['immutable'] ), wp_salt( 'auth' ) ), $r['digest'] ) || ( $b['contract'] ?? null ) !== $d['contract_version'] || ( $b['host'] ?? null ) !== $d['host'] ) { return $this->error( '', 'rest_forbidden', 403 ); }
 		if ( ! Data::valid( $r['immutable']['payload'] ?? null, $d['payload_schema'] ) || ! Data::valid( $r['immutable']['view'] ?? null, self::view_schema() ) ) { return $this->error( $d['host'], 'rest_forbidden', 403 ); }
 		foreach ( $this->context() as $key => $value ) { if ( ( $b[$key] ?? null ) !== $value ) { return $this->error( '', 'rest_forbidden', 403 ); } }
+		$policy = $r['immutable']['confirmation'] ?? 'browser';
+		if ( $policy !== ( $d['confirmation'] ?? 'browser' ) || ( 'browser' !== $policy && ! $this->agent_allowed( $name, $this->context() ) ) ) { return $this->error( $d['host'], 'rest_forbidden', 403 ); }
 		$gate = $this->gate( $name, $phase, $this->context() ); if ( is_wp_error( $gate ) ) { return $gate; }
 		$gate = $this->target_gate( $name, $phase, $b['target'], $this->context() ); if ( is_wp_error( $gate ) ) { return $gate; }
 		return $r;
@@ -316,6 +331,7 @@ final class Runtime {
 		try {
 			$r = $this->load( $id, 'confirm' ); if ( is_wp_error( $r ) ) { return $r; }
 			$host = $r['binding']['host']; $d = $this->definitions[$r['binding']['ability']];
+			if ( 'browser' !== ( $r['immutable']['confirmation'] ?? 'browser' ) ) { return $this->error( $host, 'rest_forbidden', 403 ); }
 			if ( ! hash_equals( $r['digest'], $digest ) || ! wp_verify_nonce( $nonce, 'ddwa_confirm_' . $id . '_' . $digest ) || 'pending' !== $r['state'] || $r['immutable']['expires'] <= time() ) { return $this->error( $host, 'ddwa_confirmation_invalid', 409 ); }
 			if ( $r['immutable']['revision'] !== ( $d['revision'] )( $r['binding']['target'], $this->context() ) ) { return $this->error( $host, 'ddwa_conflict', 409 ); }
 			$next = $r; $next['state'] = $approve ? 'confirmed' : 'cancelled';
@@ -325,17 +341,39 @@ final class Runtime {
 		} catch ( \Throwable $error ) { return $this->error( '', 'ddwa_operation_failed', 500 ); }
 	}
 	/**
+	 * Require the host's explicit delegated-agent authorization, independently of write grants.
+	 * @param string $name Base operation name.
+	 * @param array $context Server-built user and site binding.
+	 * @return bool Exact true only; absent callbacks and exceptions deny access.
+	 */
+	private function agent_allowed( string $name, array $context ): bool {
+		$host = $this->definitions[$name]['host'];
+		try { return is_callable( $this->hosts[$host]['authorize_agent'] ?? null ) && true === ( $this->hosts[$host]['authorize_agent'] )( $name, $context ); } catch ( \Throwable $error ) { return false; }
+	}
+
+	/**
 	 * Atomically claim an exact confirmation, then call the host's conditional mutation once.
 	 * @param string $name Expected write ability, preventing cross-ability use.
 	 * @param string $id Proposal ID.
 	 * @param string $request Idempotency key for this single proposal.
+	 * @param string $token Optional delegated chat confirmation code; never proof of a human click.
 	 * @return array|\WP_Error Proven outcome or explicit uncertainty; no automatic re-execution.
 	 */
-	private function apply( string $name, string $id, string $request ): array|\WP_Error {
+	private function apply( string $name, string $id, string $request, string $token = '' ): array|\WP_Error {
 		$r = $this->load( $id, 'apply' ); if ( is_wp_error( $r ) ) { return $r; }
 		$host = $r['binding']['host']; $d = $this->definitions[$name];
 		if ( $r['binding']['ability'] !== $name ) { return $this->error( $host, 'rest_forbidden', 403 ); }
 		if ( in_array( $r['state'], array( 'succeeded', 'failed' ), true ) && hash_equals( $r['request_id'], $request ) ) { return $r['result']; }
+		$policy = $r['immutable']['confirmation'] ?? 'browser';
+		if ( 'chat' === $policy && 'pending' === $r['state'] ) {
+			$gate = $this->load( $id, 'confirm' ); if ( is_wp_error( $gate ) ) { return $gate; }
+			if ( $r['immutable']['expires'] <= time() || '' === $token || ! hash_equals( $r['immutable']['token_hash'], hash( 'sha256', $token ) ) ) { return $this->error( $host, 'ddwa_confirmation_invalid', 409 ); }
+			if ( $r['immutable']['revision'] !== ( $d['revision'] )( $r['binding']['target'], $this->context() ) ) { return $this->error( $host, 'ddwa_conflict', 409 ); }
+			$next = $r; $next['state'] = 'confirmed'; $next['chat_request'] = $request;
+			if ( ! $this->store->replace( $id, $r, $next ) ) { return $this->error( $host, 'ddwa_conflict', 409 ); }
+			$r = $next;
+		}
+		if ( 'chat' === $policy && ( $r['chat_request'] ?? '' ) !== $request ) { return $this->error( $host, 'ddwa_confirmation_invalid', 409 ); }
 		if ( 'confirmed' !== $r['state'] || $r['immutable']['expires'] <= time() ) { return $this->error( $host, 'ddwa_confirmation_invalid', 409 ); }
 		if ( $r['immutable']['revision'] !== ( $d['revision'] )( $r['binding']['target'], $this->context() ) ) { return $this->error( $host, 'ddwa_conflict', 409 ); }
 		$next = $r; $next['state'] = 'executing'; $next['request_id'] = $request;

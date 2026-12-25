@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [Dokumentation](README-de.md)
 
+## 0.3.0
+
+**Neu:** Delegierte Agentenänderungen und an Vorschläge gebundene Chatbestätigung für riskante Aktionen.
+
+**Verbessert:** Getrennte Vorschlagsspeicherung schützt das Verhalten bei Rollbacks und erhält bestehende Browserabläufe.
+
 ## 0.2.0
 
 **Neu:** Gemeinsamer Bericht zum Website-Zustand mit berechtigungsabhängigen Hostdetails und kopierbarer lokaler Diagnose.

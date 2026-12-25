@@ -34,7 +34,7 @@ Eine reine Vorschau darf keine Fachdaten speichern. Ein Änderungsvorschlag spei
 
 ### Darf der Assistent für mich bestätigen?
 
-Der Ablauf verlangt die getrennte angemeldete WordPress-Sitzung desselben Benutzers, die Prüfung des konkreten Vorschlags und ausdrückliche Zustimmung. Es gibt kein allgemeines Bestätigungswerkzeug. Die Sitzung bleibt unter menschlicher Kontrolle; Sitzungsprüfungen beweisen keine physische Anwesenheit.
+Der Host wählt den Modus. Normale delegierte Änderungen benötigen keine zusätzliche Bestätigung. Riskante delegierte Änderungen liefern Vorschau und Code: Der Assistent fragt im Chat nach und wendet anschließend genau diesen Vorschlag an. Dabei wird dem Assistenten vertraut, kein menschlicher Klick unabhängig nachgewiesen. Der bestehende Browsermodus verwendet weiterhin eine getrennte WordPress-Sitzung. Siehe [Agentenänderungen](AGENT-WRITES-de.md).
 
 ### Werden Änderungen automatisch zurückgerollt?
 

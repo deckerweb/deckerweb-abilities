@@ -1,11 +1,13 @@
 <?php
 /** Durable proposal compare-and-swap. Copyright 2026 David Decker – DECKERWEB. SPDX-License-Identifier: GPL-2.0-or-later */
-namespace Deckerweb\Abilities\V0_2_0;
+namespace Deckerweb\Abilities\V0_3_0;
 defined( 'ABSPATH' ) || exit;
 
 /** Owns only non-autoloaded proposal options in the current website. No jobs or secret store. */
 final class Store {
-	public const PREFIX = '_ddwa_p1_';
+	public const PREFIX = '_ddwa_p3_';
+	/** Existing browser-only proposals remain readable after upgrading. */
+	private const LEGACY_PREFIX = '_ddwa_p1_';
 	/**
 	 * Insert a random proposal once, without overwriting another proposal.
 	 * @param string $id Random 256-bit hexadecimal proposal ID.
@@ -13,7 +15,7 @@ final class Store {
 	 * @return bool Whether the row was inserted.
 	 */
 	public function create( string $id, array $record ): bool {
-		return self::id( $id ) && add_option( self::PREFIX . $id, Data::json( $record ), '', false );
+		return self::id( $id ) && null === $this->get( $id ) && add_option( self::PREFIX . $id, Data::json( $record ), '', false );
 	}
 	/**
 	 * Read authoritative state, bypassing request and persistent object caches.
@@ -23,7 +25,7 @@ final class Store {
 	public function get( string $id ): ?array {
 		if ( ! self::id( $id ) ) { return null; }
 		global $wpdb;
-		$value = $wpdb->get_var( $wpdb->prepare( 'SELECT option_value FROM %i WHERE option_name = %s', $wpdb->options, self::PREFIX . $id ) );
+		$value = $wpdb->get_var( $wpdb->prepare( 'SELECT option_value FROM %i WHERE option_name IN (%s, %s) ORDER BY option_name DESC LIMIT 1', $wpdb->options, self::PREFIX . $id, self::LEGACY_PREFIX . $id ) );
 		if ( ! is_string( $value ) || strlen( $value ) > 32768 ) { return null; }
 		$data = json_decode( $value, true, 16 );
 		return is_array( $data ) ? $data : null;
@@ -38,8 +40,10 @@ final class Store {
 	public function replace( string $id, array $before, array $after ): bool {
 		if ( ! self::id( $id ) ) { return false; }
 		global $wpdb;
-		$ok = $wpdb->query( $wpdb->prepare( 'UPDATE %i SET option_value = %s WHERE option_name = %s AND HEX(option_value) = HEX(%s)', $wpdb->options, Data::json( $after ), self::PREFIX . $id, Data::json( $before ) ) );
-		wp_cache_delete( self::PREFIX . $id, 'options' );
+		$name = $wpdb->get_var( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name IN (%s, %s) ORDER BY option_name DESC LIMIT 1', $wpdb->options, self::PREFIX . $id, self::LEGACY_PREFIX . $id ) );
+		if ( ! is_string( $name ) ) { return false; }
+		$ok = $wpdb->query( $wpdb->prepare( 'UPDATE %i SET option_value = %s WHERE option_name = %s AND HEX(option_value) = HEX(%s)', $wpdb->options, Data::json( $after ), $name, Data::json( $before ) ) );
+		wp_cache_delete( $name, 'options' );
 		return 1 === $ok;
 	}
 	/**
@@ -74,7 +78,7 @@ final class Store {
 	 */
 	public function prune( string $host, int $limit = 25, int $after = 0 ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT option_id, option_name FROM %i WHERE (option_name LIKE %s OR option_name LIKE %s) AND option_id > %d ORDER BY option_id LIMIT %d', $wpdb->options, $wpdb->esc_like( self::PREFIX ) . '%', $wpdb->esc_like( '_ddwa_q1_' ) . '%', max( 0, $after ), max( 1, min( 100, $limit ) ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT option_id, option_name FROM %i WHERE (option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s) AND option_id > %d ORDER BY option_id LIMIT %d', $wpdb->options, $wpdb->esc_like( self::PREFIX ) . '%', $wpdb->esc_like( self::LEGACY_PREFIX ) . '%', $wpdb->esc_like( '_ddwa_q1_' ) . '%', max( 0, $after ), max( 1, min( 100, $limit ) ) ), ARRAY_A );
 		$count = 0;
 		foreach ( $rows as $row ) {
 			$name = $row['option_name']; $after = (int) $row['option_id'];

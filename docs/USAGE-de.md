@@ -41,3 +41,7 @@ Eine angemeldete Bestätigungsseite beweist keinen physischen menschlichen Klick
 ## Multisite
 
 Website- und Netzwerkrechte sind verschieden. Ein Website-Administrator wird nicht automatisch Netzwerkadministrator. Der Host muss den tatsächlichen Bereich bestimmen, konkrete Objekte auf der Quellwebsite prüfen und gewechselten Blogkontext wiederherstellen. Details im [Integrationsvertrag](INTEGRATION-de.md).
+
+## Delegierte Agentenänderungen
+
+Ausdrücklich freigegebene Hosts ermöglichen normale Änderungen ohne zusätzliche Bestätigung und riskante Änderungen mit Vorschau und Chatbestätigung. Dieser Modus benötigt keine WordPress-Browsersitzung. Siehe [Agentenänderungen](AGENT-WRITES-de.md).

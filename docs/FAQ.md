@@ -34,7 +34,7 @@ A pure preview must not save domain data. A change proposal stores component met
 
 ### Can the assistant confirm on my behalf?
 
-The protocol requires the same user's separate logged-in WordPress session, exact proposal review and explicit consent. There is no generic confirmation tool. Keep that session under human control; session checks do not prove physical human presence.
+The host chooses the mode. Delegated ordinary changes need no extra confirmation. Risky delegated changes return a preview and code: the assistant asks in chat and then applies that exact proposal. This trusts the assistant rather than independently proving a human click. The existing browser mode still uses a separate WordPress session. See [Agent writes](AGENT-WRITES.md).
 
 ### Are changes automatically rolled back?
 

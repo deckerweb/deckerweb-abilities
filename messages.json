@@ -27,7 +27,12 @@
     "warnings": "Please note",
     "website": "Website",
     "expires": "Valid until",
-    "apply": "Apply confirmed change"
+    "apply": "Apply confirmed change",
+    "agent_proposal_description": "Creates a fixed proposal under delegated write permission. Apply it with proposal_id and a stable request_id; no browser confirmation is required.",
+    "chat_proposal_description": "Creates a fixed preview and confirm_token. Show the exact preview and ask the user in chat. Apply only after agreement using the returned token and a stable request_id.",
+    "agent_apply_description": "Applies the fixed proposal under delegated agent permission. Preserve request_id on retries; check the result after uncertainty.",
+    "chat_apply_description": "Applies a fixed proposal after delegated chat confirmation using confirm_token. Preserve request_id on retries. This is not independent proof of a human click.",
+    "chat_next_step": "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click."
   },
   "de_DE": {
     "Check previous result": "Vorheriges Ergebnis prüfen",
@@ -57,7 +62,12 @@
     "Please note": "Bitte beachten",
     "Website": "Website",
     "Valid until": "Gültig bis",
-    "Apply confirmed change": "Bestätigte Änderung anwenden"
+    "Apply confirmed change": "Bestätigte Änderung anwenden",
+    "Creates a fixed proposal under delegated write permission. Apply it with proposal_id and a stable request_id; no browser confirmation is required.": "Erstellt einen festen Vorschlag unter delegierter Schreibberechtigung. Mit proposal_id und stabiler request_id anwenden; keine Browserbestätigung erforderlich.",
+    "Creates a fixed preview and confirm_token. Show the exact preview and ask the user in chat. Apply only after agreement using the returned token and a stable request_id.": "Erstellt eine feste Vorschau und confirm_token. Die genaue Vorschau zeigen und im Chat nachfragen. Erst nach Zustimmung mit dem erhaltenen Code und stabiler request_id anwenden.",
+    "Applies the fixed proposal under delegated agent permission. Preserve request_id on retries; check the result after uncertainty.": "Wendet den festen Vorschlag unter delegierter Agentenberechtigung an. Bei Wiederholungen request_id beibehalten; bei unklarem Ausgang das Ergebnis prüfen.",
+    "Applies a fixed proposal after delegated chat confirmation using confirm_token. Preserve request_id on retries. This is not independent proof of a human click.": "Wendet einen festen Vorschlag nach delegierter Chatbestätigung mit confirm_token an. Bei Wiederholungen request_id beibehalten. Dies ist kein unabhängiger Nachweis eines menschlichen Klicks.",
+    "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click.": "Die genaue Vorschau zeigen und im Chat um Bestätigung bitten. Erst nach Zustimmung mit proposal_id, stabiler request_id und confirm_token anwenden. Dies ist delegierte Agentenbestätigung, kein unabhängiger Nachweis eines menschlichen Klicks."
   },
   "de_DE_formal": {
     "Check previous result": "Vorheriges Ergebnis prüfen",
@@ -87,6 +97,11 @@
     "Please note": "Bitte beachten",
     "Website": "Website",
     "Valid until": "Gültig bis",
-    "Apply confirmed change": "Bestätigte Änderung anwenden"
+    "Apply confirmed change": "Bestätigte Änderung anwenden",
+    "Creates a fixed proposal under delegated write permission. Apply it with proposal_id and a stable request_id; no browser confirmation is required.": "Erstellt einen festen Vorschlag unter delegierter Schreibberechtigung. Mit proposal_id und stabiler request_id anwenden; keine Browserbestätigung erforderlich.",
+    "Creates a fixed preview and confirm_token. Show the exact preview and ask the user in chat. Apply only after agreement using the returned token and a stable request_id.": "Erstellt eine feste Vorschau und confirm_token. Die genaue Vorschau zeigen und im Chat nachfragen. Erst nach Zustimmung mit dem erhaltenen Code und stabiler request_id anwenden.",
+    "Applies the fixed proposal under delegated agent permission. Preserve request_id on retries; check the result after uncertainty.": "Wendet den festen Vorschlag unter delegierter Agentenberechtigung an. Bei Wiederholungen request_id beibehalten; bei unklarem Ausgang das Ergebnis prüfen.",
+    "Applies a fixed proposal after delegated chat confirmation using confirm_token. Preserve request_id on retries. This is not independent proof of a human click.": "Wendet einen festen Vorschlag nach delegierter Chatbestätigung mit confirm_token an. Bei Wiederholungen request_id beibehalten. Dies ist kein unabhängiger Nachweis eines menschlichen Klicks.",
+    "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click.": "Die genaue Vorschau zeigen und im Chat um Bestätigung bitten. Erst nach Zustimmung mit proposal_id, stabiler request_id und confirm_token anwenden. Dies ist delegierte Agentenbestätigung, kein unabhängiger Nachweis eines menschlichen Klicks."
   }
 }

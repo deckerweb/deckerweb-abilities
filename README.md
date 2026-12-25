@@ -12,7 +12,7 @@ deckerweb Abilities connects clearly defined plugin functions to the native Word
 
 It is embedded in a host plugin. It is not a standalone plugin to activate, an AI provider or an additional MCP server.
 
-Source version **0.2.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or later](LICENSE.txt).
+Source version **0.3.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or later](LICENSE.txt).
 
 **Use status:** Production acceptance covers the explicitly approved read-only host contract. Preview and confirmed-change mechanisms are implemented and documented; using them requires acceptance of the concrete host operation. [Download 0.2.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.2.0).
 
@@ -25,7 +25,7 @@ Source version **0.2.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or lat
 - Native abilities with separate REST/MCP visibility.
 - Explicit function grants and repeated account, object and context checks.
 - Pure previews and separate, expiring change proposals.
-- Personal confirmation, conditional application and result reconciliation.
+- Host-selected agent, chat or browser approval, conditional application and result reconciliation.
 - Shared runtime for multiple hosts with controlled version selection.
 - English source and informal/formal German translations through the host textdomain.
 
@@ -37,6 +37,7 @@ Website operators: inspect the host AI/assistant settings and enable only the in
 
 - [Getting started](docs/GETTING-STARTED.md)
 - [Reads, previews and confirmed changes](docs/USAGE.md)
+- [Agent writes and chat confirmation](docs/AGENT-WRITES.md)
 - [Questions by topic](docs/FAQ.md)
 - [Integration contract](docs/INTEGRATION.md)
 - [Existing site settings](docs/SETTINGS-ADAPTER.md)
@@ -52,7 +53,7 @@ Website operators: inspect the host AI/assistant settings and enable only the in
 
 **Controlled access.** The host checks the account and target. Metadata makes a function visible; it does not authorize it.
 
-**Explicit changes.** Proposal, personal confirmation and application stay separate. Uncertain outcomes are not retried automatically.
+**Explicit changes.** Ordinary delegated changes need no extra confirmation; risky changes use preview and chat confirmation. Browser mode remains available. Uncertain outcomes are not retried automatically.
 
 ## FAQ
 
@@ -77,6 +78,12 @@ No. It applies to one exact proposal. A separate call applies it after fresh che
 Start with [Getting started](docs/GETTING-STARTED.md), the [integration contract](docs/INTEGRATION.md) and [questions by topic](docs/FAQ.md).
 
 ## Changelog
+
+### 0.3.0
+
+**New:** Delegated agent writes and proposal-bound chat confirmation for risky changes.
+
+**Improved:** Separate proposal storage protects rollback behavior and retains browser-only workflows.
 
 ### 0.2.0
 

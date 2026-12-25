@@ -8,6 +8,7 @@ Für die Websitebedienung mit „Erste Schritte“ beginnen; für einen eigenen 
 
 - [Erste Schritte](GETTING-STARTED-de.md)
 - [Lesen, Vorschau und bestätigte Änderungen](USAGE-de.md)
+- [Agentenänderungen und Chatbestätigung](AGENT-WRITES-de.md)
 - [Fragen nach Themen](FAQ-de.md)
 - [Integrationsvertrag](INTEGRATION-de.md)
 - [Bestehende Website-Einstellungen](SETTINGS-ADAPTER-de.md)

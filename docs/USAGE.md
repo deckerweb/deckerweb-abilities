@@ -30,7 +30,7 @@ This section explains the implemented API for integration review:
 4. The client calls the separate `-apply` ability with the proposal ID and one stable request ID. The component checks current rights, scope and the original revision again.
 5. The client inspects the actual outcome. For an uncertain result, query `-result` using the original identifiers; do not repeat the mutation or create a replacement proposal automatically.
 
-There is no confirmation ability and no accepted `confirmed=true` shortcut. A WordPress application password alone cannot confirm. A second administrator cannot approve another account's bound proposal.
+In the existing browser mode: There is no confirmation ability and no accepted `confirmed=true` shortcut. A WordPress application password alone cannot confirm. A second administrator cannot approve another account's bound proposal.
 
 ## When something changes underneath
 
@@ -41,3 +41,7 @@ An authenticated confirmation page does not prove a physical human clicked if a 
 ## Multisite
 
 Site and network permissions are different. A site administrator does not automatically become a network administrator. Host adapters must identify the actual target scope, check concrete objects on the source site and restore switched blog context. See the [integration contract](INTEGRATION.md).
+
+## Delegated agent writes
+
+Explicitly authorized hosts can enable ordinary changes without extra confirmation and risky changes with preview and chat confirmation. No WordPress browser session is required for this mode. See [Agent writes](AGENT-WRITES.md).

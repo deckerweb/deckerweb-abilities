@@ -2,6 +2,12 @@
 
 [Deutsch](CHANGELOG-de.md) · [Documentation](README.md)
 
+## 0.3.0
+
+**New:** Delegated agent writes and proposal-bound chat confirmation for risky changes.
+
+**Improved:** Separate proposal storage protects rollback behavior and retains browser-only workflows.
+
 ## 0.2.0
 
 **New:** Shared Site Health report with permission-aware host details and copyable local diagnostics.

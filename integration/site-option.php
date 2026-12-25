@@ -129,7 +129,7 @@ return static function ( array $config ): array {
 		},
 	);
 	$write = $base + array(
-		'mode' => 'write', 'contract_version' => $config['contract_version'], 'input_schema' => $config['input_schema'],
+		'mode' => 'write', 'confirmation' => $config['confirmation'] ?? 'browser', 'contract_version' => $config['contract_version'], 'input_schema' => $config['input_schema'],
 		'payload_schema' => $config['input_schema'], 'output_schema' => $config['output_schema'],
 		/**
 		 * Read a fresh complete-option revision, including hidden fields and receipt.

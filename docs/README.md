@@ -8,6 +8,7 @@ Start with Getting started to use a host; read the integration contract when bui
 
 - [Getting started](GETTING-STARTED.md)
 - [Reads, previews and confirmed changes](USAGE.md)
+- [Agent writes and chat confirmation](AGENT-WRITES.md)
 - [Questions by topic](FAQ.md)
 - [Integration contract](INTEGRATION.md)
 - [Existing site settings](SETTINGS-ADAPTER.md)
