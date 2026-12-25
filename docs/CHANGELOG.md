@@ -18,4 +18,4 @@
 
 **Improved:** Local diagnostics distinguish declared exposure from registered REST/MCP visibility, including WPVibe visibility and registration conflicts.
 
-The source version identifies this repository's component code. [Release 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0) provides the runtime and developer kit. The current production acceptance is limited to the approved read-only host contract; documented write mechanisms require concrete host acceptance.
+The source version identifies this repository's component code. [Release 0.2.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.2.0) provides the runtime and developer kit. The current production acceptance is limited to the approved read-only host contract; documented write mechanisms require concrete host acceptance.

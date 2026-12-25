@@ -49,7 +49,7 @@ WPVibe kann sowohl REST-sichtbare als auch MCP-sichtbare Abilities anbieten. Des
 
 ## Aussage der lokalen Prüfungen
 
-Die Runtime wurde mit den Originalen MCP Adapter 0.7.2 und WPVibe 1.25.0 auf WordPress 7.2 RC5 geprüft, einschließlich authentifiziertem HTTP-Lesen und Host-Abschaltung. Frühere Integrationsprüfungen decken den implementierten Vorschlags-/Bestätigungs-/Anwendenablauf in isolierten Umgebungen ab. Das sind begrenzte Nachweise, keine Kompatibilitätsgarantie für jeden Client, jedes Netzwerk oder jede Fachfunktion. Tatsächliche Integration und unterstützte Plattformstände gesondert prüfen.
+Die Runtime wurde mit den Originalen MCP Adapter 0.7.2 und WPVibe 1.25.0 auf WordPress 7.2 geprüft, einschließlich authentifiziertem HTTP-Lesen und Host-Abschaltung. Frühere Integrationsprüfungen decken den implementierten Vorschlags-/Bestätigungs-/Anwendenablauf in isolierten Umgebungen ab. Das sind begrenzte Nachweise, keine Kompatibilitätsgarantie für jeden Client, jedes Netzwerk oder jede Fachfunktion. Tatsächliche Integration und unterstützte Plattformstände gesondert prüfen.
 
 ## Bestätigte Änderungen und Aktivitätsübersicht
 

@@ -49,7 +49,7 @@ WPVibe visibility follows the union of REST-visible and MCP-visible abilities. T
 
 ## What the local checks establish
 
-The runtime has been checked with original MCP Adapter 0.7.2 and WPVibe 1.25.0 on WordPress 7.2 RC5, including authenticated HTTP reads and host revocation. Earlier integration checks cover the implemented proposal/confirmation/application protocol in isolated fixtures. These are bounded test results, not compatibility guarantees for every client, network or host operation. Retest the actual integration and supported platform versions.
+The runtime has been checked with original MCP Adapter 0.7.2 and WPVibe 1.25.0 on WordPress 7.2, including authenticated HTTP reads and host revocation. Earlier integration checks cover the implemented proposal/confirmation/application protocol in isolated fixtures. These are bounded test results, not compatibility guarantees for every client, network or host operation. Retest the actual integration and supported platform versions.
 
 ## Confirmed changes and activity
 
