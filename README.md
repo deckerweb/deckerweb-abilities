@@ -85,6 +85,8 @@ Start with [Getting started](docs/GETTING-STARTED.md), the [integration contract
 
 **Improved:** Separate proposal storage protects rollback behavior and retains browser-only workflows.
 
+**Improved:** Prepared changes and confirmation remain valid for 30 minutes from creation without extending existing deadlines.
+
 ### 0.2.0
 
 **New:** Shared Site Health report with permission-aware host details and copyable local diagnostics.

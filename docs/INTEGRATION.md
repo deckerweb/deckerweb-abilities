@@ -50,7 +50,7 @@ For `host/change`, the component registers:
 
 | Native name | Purpose | Native REST method |
 | --- | --- | --- |
-| `host/change` | Validate and persist a ten-minute proposal | POST |
+| `host/change` | Validate and persist a 30-minute proposal | POST |
 | `host/change-apply` | Apply the exact confirmed proposal once | DELETE |
 | `host/change-result` | Read/reconcile a previous attempt without repeating it | POST |
 
@@ -70,7 +70,7 @@ This is an authenticated explicit-consent channel, not a biometric proof that a 
 
 All state is site-local and shared across component copies. Proposal keys use `_ddwa_p1_` and random IDs; quota keys use `_ddwa_q1_` and fixed per-host/user hashes. Options are not autoloaded. Reads bypass object caches for security state. At most twenty proposals per minute per host/user/site can be created, with atomic budget reservation. Proposals store only the host-approved payload/view and fixed binding/state/result, not raw input or exception bodies.
 
-Confirmation lasts at most ten minutes from proposal creation. Normal proposal/results retention is one day. Deactivation does not delete data or allow pending writes without an active registered host. There are no automatic cleanup jobs. Hosts may call `$runtime->maintain($host_id, $limit, $cursor)` only from an authorized maintenance lifecycle. Continue through returned cursors until zero; each call scans at most 100 records. Expired ordinary records and expired quotas for that exact host are removed using conditional deletes. Executing/indeterminate records are preserved until reconciled; do not silently discard unresolved outcomes. Other host records and all domain data are preserved, including when other hosts are inactive. There is deliberately no generic all-host uninstall/delete entry point.
+Confirmation lasts at most 30 minutes from proposal creation. Normal proposal/results retention is one day. Deactivation does not delete data or allow pending writes without an active registered host. There are no automatic cleanup jobs. Hosts may call `$runtime->maintain($host_id, $limit, $cursor)` only from an authorized maintenance lifecycle. Continue through returned cursors until zero; each call scans at most 100 records. Expired ordinary records and expired quotas for that exact host are removed using conditional deletes. Executing/indeterminate records are preserved until reconciled; do not silently discard unresolved outcomes. Other host records and all domain data are preserved, including when other hosts are inactive. There is deliberately no generic all-host uninstall/delete entry point.
 
 ## Translation and errors
 
@@ -84,3 +84,6 @@ A host may supply `requires`, a list selected from `read`, `preview`, `confirmed
 
 
 [MCP Adapter and WPVibe: setup and verification limits](TRANSPORTS.md)
+
+
+Proposal expiry is fixed at creation: 1800 seconds for new proposals in all confirmation modes. Reading, confirming and retries do not renew it. Existing stored deadlines and result retention are unchanged.

@@ -24,7 +24,7 @@ Discover the function, read its schema, call it and show the actual result. Trea
 
 This section explains the implemented API for integration review:
 
-1. The assistant asks the host to create a proposal. It contains exact changes, effects, warnings and a ten-minute expiry.
+1. The assistant asks the host to create a proposal. It contains exact changes, effects, warnings and a 30-minute expiry.
 2. The assistant gives the returned `review_url` to the user. The user opens it personally in WordPress while logged in as the **same account** that created the proposal.
 3. The user reviews the specific proposal and confirms or cancels it. Confirmation itself changes no domain data.
 4. The client calls the separate `-apply` ability with the proposal ID and one stable request ID. The component checks current rights, scope and the original revision again.
@@ -45,3 +45,7 @@ Site and network permissions are different. A site administrator does not automa
 ## Delegated agent writes
 
 Explicitly authorized hosts can enable ordinary changes without extra confirmation and risky changes with preview and chat confirmation. No WordPress browser session is required for this mode. See [Agent writes](AGENT-WRITES.md).
+
+## Fixed validity window
+
+New proposals and their confirmation are valid for 30 minutes (1800 seconds) from creation, in browser, agent and chat mode. Reading, confirming or retrying never extends the stored deadline. At the deadline the proposal can no longer be confirmed or applied. Existing proposals keep their original stored expiry, including older 10-minute proposals; expired proposals are not revived. Authorized result lookup and result retention are unchanged.

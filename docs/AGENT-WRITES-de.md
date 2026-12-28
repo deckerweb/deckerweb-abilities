@@ -16,7 +16,7 @@ Der Schreibaufruf erstellt einen unveränderlichen Vorschlag mit Zustand `confir
 
 ## Riskante Änderungen
 
-Der erste Aufruf liefert die genaue view, proposal_id, Ablaufzeit, Zustand `pending` und confirm_token. Diese Vorschau zeigen und im Chat nachfragen. Erst nach Zustimmung `-apply` mit proposal_id, stabiler request_id und confirm_token aufrufen. Codes nicht protokollieren und nicht als Nachweis menschlicher Interaktion darstellen. Bei Ablehnung nicht anwenden; der Vorschlag läuft nach zehn Minuten ab.
+Der erste Aufruf liefert die genaue view, proposal_id, Ablaufzeit, Zustand `pending` und confirm_token. Diese Vorschau zeigen und im Chat nachfragen. Erst nach Zustimmung `-apply` mit proposal_id, stabiler request_id und confirm_token aufrufen. Codes nicht protokollieren und nicht als Nachweis menschlicher Interaktion darstellen. Bei Ablehnung nicht anwenden; der Vorschlag läuft nach 30 Minuten ab.
 
 Fehlende, falsche, abgelaufene oder fremde Codes verändern keine Fachdaten. Der Code ist an den genauen gespeicherten Inhalt, Benutzer, Website und Vorschlag gebunden. Die atomare Bestätigung bindet den anschließenden Ausführungsauftrag. Nach Erfolg liefert dieselbe request_id das gespeicherte Ergebnis, auch ohne erneuten Code. Eine andere request_id kann die Zustimmung nicht wiederverwenden.
 
@@ -27,4 +27,9 @@ Hostfreigabe, Kontorechte, konkrete Objektrechte und Fachzustand werden erneut g
 Neue Vorschläge liegen unter einem getrennten Speicherpräfix. Ein Rollback auf0.2.0 kann neue Agentenvorschläge nicht als browserbestätigt auswerten.0.3.0 kann bestehende Browservorschläge und gespeicherte Ergebnisse unter deren ursprünglichen Bindungen und Rechten lesen.
 
 MCP oder einen passenden JSON-Connector bevorzugen. Native REST-DELETE-Routen übergeben Eingaben je WordPress-Stand gegebenenfalls im Querystring; Bestätigungseingaben deshalb nicht protokollieren. Konkrete Hostaktionen und Clientversionen vor Freigabe prüfen. Eine Registrierung allein belegt keine funktionierende externe Clientverbindung.
+
+
+## Feste Gültigkeitsdauer
+
+Neue Vorschläge einschließlich ihrer Bestätigung gelten im Browser-, Agenten- und Chatmodus 30 Minuten (1800 Sekunden) ab Erstellung. Lesen, Bestätigen oder Wiederholen verlängert den gespeicherten Ablauf nicht. Ab diesem Zeitpunkt kann der Vorschlag weder bestätigt noch angewendet werden. Bestehende Vorschläge behalten ihre gespeicherte Ablaufzeit, auch ältere Zehn-Minuten-Vorschläge; abgelaufene Vorschläge werden nicht wiederbelebt. Berechtigte Ergebnisabfrage und Ergebnisaufbewahrung bleiben unverändert.
 

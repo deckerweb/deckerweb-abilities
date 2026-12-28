@@ -8,6 +8,8 @@
 
 **Verbessert:** Getrennte Vorschlagsspeicherung schützt das Verhalten bei Rollbacks und erhält bestehende Browserabläufe.
 
+**Verbessert:** Vorbereitete Änderungen und Bestätigungen gelten 30 Minuten ab Erstellung, ohne bestehende Ablaufzeiten zu verlängern.
+
 ## 0.2.0
 
 **Neu:** Gemeinsamer Bericht zum Website-Zustand mit berechtigungsabhängigen Hostdetails und kopierbarer lokaler Diagnose.

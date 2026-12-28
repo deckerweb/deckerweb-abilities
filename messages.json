@@ -14,7 +14,7 @@
     "ddwa_confirmation_invalid": "The confirmation is missing, expired or already used.",
     "ddwa_indeterminate": "The outcome is uncertain. Do not repeat the change without checking its result.",
     "review": "Review proposed change",
-    "review_help": "Review the exact changes below. Confirmation permits this proposal once and does not execute it.",
+    "review_help": "Review the exact changes below. Confirmation permits this proposal once and does not execute it. New proposals are valid for 30 minutes from creation; confirmation does not extend this deadline.",
     "approve": "I approve exactly this proposed change.",
     "confirm": "Confirm proposal",
     "cancel": "Cancel proposal",
@@ -49,7 +49,6 @@
     "The confirmation is missing, expired or already used.": "Die Bestätigung fehlt, ist abgelaufen oder bereits verwendet worden.",
     "The outcome is uncertain. Do not repeat the change without checking its result.": "Das Ergebnis ist unklar. Prüfe das Ergebnis, bevor du die Änderung erneut veranlasst.",
     "Review proposed change": "Änderungsvorschlag prüfen",
-    "Review the exact changes below. Confirmation permits this proposal once and does not execute it.": "Prüfe die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus.",
     "I approve exactly this proposed change.": "Ich stimme genau dieser vorgeschlagenen Änderung zu.",
     "Confirm proposal": "Vorschlag bestätigen",
     "Cancel proposal": "Vorschlag verwerfen",
@@ -67,7 +66,8 @@
     "Creates a fixed preview and confirm_token. Show the exact preview and ask the user in chat. Apply only after agreement using the returned token and a stable request_id.": "Erstellt eine feste Vorschau und confirm_token. Die genaue Vorschau zeigen und im Chat nachfragen. Erst nach Zustimmung mit dem erhaltenen Code und stabiler request_id anwenden.",
     "Applies the fixed proposal under delegated agent permission. Preserve request_id on retries; check the result after uncertainty.": "Wendet den festen Vorschlag unter delegierter Agentenberechtigung an. Bei Wiederholungen request_id beibehalten; bei unklarem Ausgang das Ergebnis prüfen.",
     "Applies a fixed proposal after delegated chat confirmation using confirm_token. Preserve request_id on retries. This is not independent proof of a human click.": "Wendet einen festen Vorschlag nach delegierter Chatbestätigung mit confirm_token an. Bei Wiederholungen request_id beibehalten. Dies ist kein unabhängiger Nachweis eines menschlichen Klicks.",
-    "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click.": "Die genaue Vorschau zeigen und im Chat um Bestätigung bitten. Erst nach Zustimmung mit proposal_id, stabiler request_id und confirm_token anwenden. Dies ist delegierte Agentenbestätigung, kein unabhängiger Nachweis eines menschlichen Klicks."
+    "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click.": "Die genaue Vorschau zeigen und im Chat um Bestätigung bitten. Erst nach Zustimmung mit proposal_id, stabiler request_id und confirm_token anwenden. Dies ist delegierte Agentenbestätigung, kein unabhängiger Nachweis eines menschlichen Klicks.",
+    "Review the exact changes below. Confirmation permits this proposal once and does not execute it. New proposals are valid for 30 minutes from creation; confirmation does not extend this deadline.": "Prüfe die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus. Neue Vorschläge gelten 30 Minuten ab Erstellung; die Bestätigung verlängert diese Frist nicht."
   },
   "de_DE_formal": {
     "Check previous result": "Vorheriges Ergebnis prüfen",
@@ -84,7 +84,6 @@
     "The confirmation is missing, expired or already used.": "Die Bestätigung fehlt, ist abgelaufen oder bereits verwendet worden.",
     "The outcome is uncertain. Do not repeat the change without checking its result.": "Das Ergebnis ist unklar. Prüfen Sie das Ergebnis, bevor Sie die Änderung erneut veranlassen.",
     "Review proposed change": "Änderungsvorschlag prüfen",
-    "Review the exact changes below. Confirmation permits this proposal once and does not execute it.": "Prüfen Sie die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus.",
     "I approve exactly this proposed change.": "Ich stimme genau dieser vorgeschlagenen Änderung zu.",
     "Confirm proposal": "Vorschlag bestätigen",
     "Cancel proposal": "Vorschlag verwerfen",
@@ -102,6 +101,7 @@
     "Creates a fixed preview and confirm_token. Show the exact preview and ask the user in chat. Apply only after agreement using the returned token and a stable request_id.": "Erstellt eine feste Vorschau und confirm_token. Die genaue Vorschau zeigen und im Chat nachfragen. Erst nach Zustimmung mit dem erhaltenen Code und stabiler request_id anwenden.",
     "Applies the fixed proposal under delegated agent permission. Preserve request_id on retries; check the result after uncertainty.": "Wendet den festen Vorschlag unter delegierter Agentenberechtigung an. Bei Wiederholungen request_id beibehalten; bei unklarem Ausgang das Ergebnis prüfen.",
     "Applies a fixed proposal after delegated chat confirmation using confirm_token. Preserve request_id on retries. This is not independent proof of a human click.": "Wendet einen festen Vorschlag nach delegierter Chatbestätigung mit confirm_token an. Bei Wiederholungen request_id beibehalten. Dies ist kein unabhängiger Nachweis eines menschlichen Klicks.",
-    "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click.": "Die genaue Vorschau zeigen und im Chat um Bestätigung bitten. Erst nach Zustimmung mit proposal_id, stabiler request_id und confirm_token anwenden. Dies ist delegierte Agentenbestätigung, kein unabhängiger Nachweis eines menschlichen Klicks."
+    "Show the exact preview and ask the user to confirm in chat. Only after agreement call apply with proposal_id, a stable request_id and confirm_token. This is delegated agent confirmation, not independent proof of a human click.": "Die genaue Vorschau zeigen und im Chat um Bestätigung bitten. Erst nach Zustimmung mit proposal_id, stabiler request_id und confirm_token anwenden. Dies ist delegierte Agentenbestätigung, kein unabhängiger Nachweis eines menschlichen Klicks.",
+    "Review the exact changes below. Confirmation permits this proposal once and does not execute it. New proposals are valid for 30 minutes from creation; confirmation does not extend this deadline.": "Prüfen Sie die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus. Neue Vorschläge gelten 30 Minuten ab Erstellung; die Bestätigung verlängert diese Frist nicht."
   }
 }

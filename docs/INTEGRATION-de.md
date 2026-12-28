@@ -65,7 +65,7 @@ Das Verfahren belegt ausdrückliche Zustimmung in einer authentifizierten Sitzun
 
 Websitebezogene gemeinsame Zustandsdaten verwenden nicht automatisch geladene Optionsschlüssel `_ddwa_p1_` (zufällige Vorschlagskennungen) und `_ddwa_q1_` (feste Host-/Benutzerbudgets). Sicherheitszustand wird ohne Objektcache aus der Datenbank gelesen. Höchstens zwanzig Vorschläge pro Minute/Host/Benutzer/Website werden atomar zugelassen. Gespeichert werden nur erlaubte Vorschlags-/Anzeigedaten und feste Bindungs-/Zustands-/Ergebnisfelder, keine rohen Eingaben oder Exceptions.
 
-Bestätigungen gelten höchstens zehn Minuten ab Vorschlagserstellung. Gewöhnliche Vorschläge/Ergebnisse werden einen Tag aufbewahrt. Deaktivierung löscht nichts; ohne aktiven registrierten Host besteht keine Ausführungsfreigabe. Keine automatische Aufräumaufgabe. Hosts können `$runtime->maintain($host_id, $limit, $cursor)` aus einem berechtigten Wartungsablauf aufrufen, mit höchstens 100 geprüften Datensätzen je Aufruf und Fortsetzung bis Cursor null. Abgelaufene gewöhnliche Datensätze und Budgets genau dieses Hosts werden bedingt gelöscht. Laufende/unklare Versuche bleiben bis zum Abgleich erhalten. Andere Hosts, auch inaktiv installierte, sowie alle Fachdaten bleiben erhalten. Kein generischer Alles-Löschen-/Uninstall-Zugang.
+Bestätigungen gelten höchstens 30 Minuten ab Vorschlagserstellung. Gewöhnliche Vorschläge/Ergebnisse werden einen Tag aufbewahrt. Deaktivierung löscht nichts; ohne aktiven registrierten Host besteht keine Ausführungsfreigabe. Keine automatische Aufräumaufgabe. Hosts können `$runtime->maintain($host_id, $limit, $cursor)` aus einem berechtigten Wartungsablauf aufrufen, mit höchstens 100 geprüften Datensätzen je Aufruf und Fortsetzung bis Cursor null. Abgelaufene gewöhnliche Datensätze und Budgets genau dieses Hosts werden bedingt gelöscht. Laufende/unklare Versuche bleiben bis zum Abgleich erhalten. Andere Hosts, auch inaktiv installierte, sowie alle Fachdaten bleiben erhalten. Kein generischer Alles-Löschen-/Uninstall-Zugang.
 
 ## Sprachen und Fehler
 
@@ -79,3 +79,6 @@ Optional fordert der Host mit `requires` eine Liste aus `read`, `preview`, `conf
 
 
 [MCP Adapter und WPVibe: Einrichtung und Prüfgrenzen](TRANSPORTS-de.md)
+
+
+Die Ablaufzeit wird bei Erstellung festgelegt: 1800 Sekunden für neue Vorschläge in allen Bestätigungsmodi. Lesen, Bestätigen und Wiederholen erneuern sie nicht. Bestehende gespeicherte Fristen und die Ergebnisaufbewahrung bleiben unverändert.

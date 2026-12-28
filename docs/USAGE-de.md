@@ -24,7 +24,7 @@ Funktion ermitteln, Schema lesen, aufrufen und tatsächliches Ergebnis zeigen. Z
 
 Dieser Abschnitt erklärt die implementierte API für die Integrationsprüfung:
 
-1. Der Assistent lässt den Host einen Vorschlag erstellen: genaue Änderungen, Auswirkungen, Warnungen und zehn Minuten Gültigkeit.
+1. Der Assistent lässt den Host einen Vorschlag erstellen: genaue Änderungen, Auswirkungen, Warnungen und 30 Minuten Gültigkeit.
 2. Der Assistent gibt die erhaltene `review_url` an den Benutzer weiter. Dieser öffnet sie persönlich in WordPress, angemeldet als **derselbe Benutzer**, der den Vorschlag erstellt hat.
 3. Der Benutzer prüft genau diesen Vorschlag und bestätigt oder verwirft ihn. Die Bestätigung verändert noch keine Fachdaten.
 4. Der Client ruft die getrennte `-apply`-Ability mit Vorschlags-ID und einem stabilen Request-Schlüssel auf. Die Komponente prüft aktuelle Rechte, Bereich und Ausgangsrevision erneut.
@@ -45,3 +45,7 @@ Website- und Netzwerkrechte sind verschieden. Ein Website-Administrator wird nic
 ## Delegierte Agentenänderungen
 
 Ausdrücklich freigegebene Hosts ermöglichen normale Änderungen ohne zusätzliche Bestätigung und riskante Änderungen mit Vorschau und Chatbestätigung. Dieser Modus benötigt keine WordPress-Browsersitzung. Siehe [Agentenänderungen](AGENT-WRITES-de.md).
+
+## Feste Gültigkeitsdauer
+
+Neue Vorschläge einschließlich ihrer Bestätigung gelten im Browser-, Agenten- und Chatmodus 30 Minuten (1800 Sekunden) ab Erstellung. Lesen, Bestätigen oder Wiederholen verlängert den gespeicherten Ablauf nicht. Ab diesem Zeitpunkt kann der Vorschlag weder bestätigt noch angewendet werden. Bestehende Vorschläge behalten ihre gespeicherte Ablaufzeit, auch ältere Zehn-Minuten-Vorschläge; abgelaufene Vorschläge werden nicht wiederbelebt. Berechtigte Ergebnisabfrage und Ergebnisaufbewahrung bleiben unverändert.

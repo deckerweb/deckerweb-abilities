@@ -16,7 +16,7 @@ The write call creates an immutable proposal with state `confirmed` and no revie
 
 ## Risky changes
 
-The initial call returns the exact view, proposal_id, expiry, state `pending` and confirm_token. Show that preview and ask the user in chat. After agreement call `-apply` with proposal_id, one stable request_id and confirm_token. Do not log codes or claim they prove human interaction. If the user declines, do not call apply; the proposal expires after ten minutes.
+The initial call returns the exact view, proposal_id, expiry, state `pending` and confirm_token. Show that preview and ask the user in chat. After agreement call `-apply` with proposal_id, one stable request_id and confirm_token. Do not log codes or claim they prove human interaction. If the user declines, do not call apply; the proposal expires after 30 minutes.
 
 Missing, wrong, expired or foreign codes do not change domain data. The code is bound to the exact stored payload, user, website and proposal. Atomic confirmation binds the ensuing application request. After success, retries with the same request_id return the prior result without requiring the code again. A different request_id cannot reuse approval.
 
@@ -27,4 +27,9 @@ Host opt-in, current account rights, exact target rights and domain revision are
 New proposals use a separate storage prefix. A 0.2.0 rollback cannot interpret new agent proposals as browser-approved records. 0.3.0 can read existing browser-only records and retained results under their original bindings and rights.
 
 Prefer MCP or a compatible JSON connector. Native REST DELETE routes may carry inputs in query parameters depending on WordPress; avoid logging confirmation inputs. Test concrete host operations and client versions before enabling access. Registration alone does not prove a specific external client connection works.
+
+
+## Fixed validity window
+
+New proposals and their confirmation are valid for 30 minutes (1800 seconds) from creation, in browser, agent and chat mode. Reading, confirming or retrying never extends the stored deadline. At the deadline the proposal can no longer be confirmed or applied. Existing proposals keep their original stored expiry, including older 10-minute proposals; expired proposals are not revived. Authorized result lookup and result retention are unchanged.
 
