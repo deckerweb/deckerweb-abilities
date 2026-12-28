@@ -64,3 +64,7 @@ Dieses Beispiel liest eine **websitebezogene** Einstellung und erteilt keine Net
 ## Vor Freischaltung prüfen
 
 Angemeldete und anonyme Aufrufe, fehlende Freigaben, Rechteentzug, fremde Objekte, Websitewechsel und Netzwerkgrenzen prüfen. Lese-/Vorschau-Callbacks dürfen keine Fachdaten verändern. Erfolgreiche Registrierung erlaubt noch keine Ausführung. Das Schreibbeispiel illustriert einen Vertrag; es ist keine pauschal produktionsfertige Migration für beliebige Hosts.
+
+## Vorbereitete Änderungen freigeben
+
+Wenn der Host Schreibfunktionen anbietet, gib das gewünschte Konto und die jeweiligen Aktionen ausdrücklich frei. Agenten- und Chatmodus benötigen zusätzlich die getrennte Agentenfreigabe des Hosts; Lesefreigabe oder Anwendungspasswort allein erlauben kein Schreiben. Normale Agentenänderungen brauchen keine zusätzliche Bestätigung. Bei riskanten Chatänderungen muss der Assistent die Vorschau zeigen und vor dem Anwenden nachfragen. Der Browsermodus verwendet stattdessen den Prüflink. Neue Vorschläge laufen in allen Modi 30 Minuten ab Erstellung ab; maßgeblich ist das gespeicherte expires. Siehe [Agentenänderungen](AGENT-WRITES-de.md) und [Hostabnahme](HOST-ACCEPTANCE-de.md).

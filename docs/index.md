@@ -10,7 +10,7 @@ Clear functions. Controlled access. deckerweb Abilities is an embedded WordPress
 
 Start with the [English Readme](https://github.com/deckerweb/deckerweb-abilities#readme), the [documentation](https://github.com/deckerweb/deckerweb-abilities/blob/main/docs/README.md) or the [Wiki](https://github.com/deckerweb/deckerweb-abilities/wiki).
 
-It is not a standalone plugin to activate. Production acceptance is limited to the approved read-only host contract. [Release 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0) is available.
+The component supports reads, previews and prepared changes with agent, chat or browser approval. New proposals remain valid for 30 minutes from creation. Each operation requires matching host integration. It is not a standalone plugin. [Release 0.3.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.3.0).
 
 ## Deutsch
 
@@ -18,7 +18,7 @@ Klare Funktionen. Kontrollierter Zugriff. deckerweb Abilities ist eine eingebett
 
 Beginne mit der [deutschen Readme](https://github.com/deckerweb/deckerweb-abilities/blob/main/README-de.md), der [Dokumentation](https://github.com/deckerweb/deckerweb-abilities/blob/main/docs/README-de.md) oder dem [Wiki](https://github.com/deckerweb/deckerweb-abilities/wiki).
 
-Die Komponente ist kein eigenständig aktivierbares Plugin. Die produktive Abnahme gilt für den freigegebenen rein lesenden Hostvertrag. [Release 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0) ist verfügbar.
+Die Komponente unterstützt Lesen, Vorschau und vorbereitete Änderungen mit Agenten-, Chat- oder Browserfreigabe. Neue Vorschläge gelten 30 Minuten ab Erstellung. Jede Aktion benötigt eine passende Hostintegration. Kein eigenständig aktivierbares Plugin. [Release 0.3.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.3.0).
 
 [Help / Hilfe](https://github.com/deckerweb/deckerweb-abilities/issues) · [Discussions / Austausch](https://github.com/deckerweb/deckerweb-abilities/discussions) · [Security / Sicherheit](https://github.com/deckerweb/deckerweb-abilities/security/policy)
 

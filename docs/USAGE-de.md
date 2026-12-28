@@ -14,7 +14,7 @@ Eine Vorschau erlaubt kein Schreiben. Ein gespeicherter Vorschlag ist noch keine
 
 ## Aktuelle Einsatzgrenze
 
-Der abgenommene produktive Umfang ist der ausdrücklich freigegebene **rein lesende Hostvertrag**. Vorschau und bestätigte Änderungen sind implementiert und dokumentiert. Ihr Vorhandensein im Quellcode ist keine allgemeine Produktionsfreigabe beliebiger Schreibintegrationen. Jede tatsächliche Fachoperation braucht eine eigene Host-Abnahme.
+Die Komponente unterstützt Lesen, reine Vorschauen und vorbereitete Änderungen. Jede tatsächliche Fachoperation benötigt eine eigene Hostintegration und Abnahme. Der Host legt den Bestätigungsmodus fest: `agent` für normale delegierte Änderungen, `chat` für riskante Änderungen mit Vorschau und Chatbestätigung oder `browser` für die getrennte WordPress-Prüfung. Agenten- und Chatmodus benötigen die zusätzliche ausdrückliche Agentenfreigabe. Siehe [Agentenänderungen](AGENT-WRITES-de.md).
 
 ## Lesen und erklären
 
@@ -22,7 +22,7 @@ Funktion ermitteln, Schema lesen, aufrufen und tatsächliches Ergebnis zeigen. Z
 
 ## Ablauf bestätigter Änderungen
 
-Dieser Abschnitt erklärt die implementierte API für die Integrationsprüfung:
+Die folgenden Schritte beschreiben den **Browsermodus**. Agenten- und Chatmodus verwenden den [delegierten Ablauf](AGENT-WRITES-de.md) ohne WordPress-Backendbesuch:
 
 1. Der Assistent lässt den Host einen Vorschlag erstellen: genaue Änderungen, Auswirkungen, Warnungen und 30 Minuten Gültigkeit.
 2. Der Assistent gibt die erhaltene `review_url` an den Benutzer weiter. Dieser öffnet sie persönlich in WordPress, angemeldet als **derselbe Benutzer**, der den Vorschlag erstellt hat.
@@ -30,7 +30,7 @@ Dieser Abschnitt erklärt die implementierte API für die Integrationsprüfung:
 4. Der Client ruft die getrennte `-apply`-Ability mit Vorschlags-ID und einem stabilen Request-Schlüssel auf. Die Komponente prüft aktuelle Rechte, Bereich und Ausgangsrevision erneut.
 5. Der Client wertet das echte Ergebnis aus. Bei unklarem Ausgang ausschließlich `-result` mit den ursprünglichen Kennungen abfragen; Änderung weder automatisch wiederholen noch einen Ersatzvorschlag anlegen.
 
-Es gibt keine Bestätigungs-Ability und kein akzeptiertes `confirmed=true`. Ein WordPress-Anwendungspasswort allein kann nicht bestätigen. Ein zweiter Administrator kann den gebundenen Vorschlag eines anderen Benutzers nicht genehmigen.
+Im Browsermodus gibt es keine Bestätigungs-Ability und kein akzeptiertes `confirmed=true`. Ein WordPress-Anwendungspasswort allein kann nicht bestätigen. Ein zweiter Administrator kann den gebundenen Vorschlag eines anderen Benutzers nicht genehmigen.
 
 ## Wenn sich der Ausgangszustand ändert
 

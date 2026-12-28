@@ -14,7 +14,7 @@ It is embedded in a host plugin. It is not a standalone plugin to activate, an A
 
 Source version **0.3.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or later](LICENSE.txt).
 
-**Use status:** Production acceptance covers the explicitly approved read-only host contract. Preview and confirmed-change mechanisms are implemented and documented; using them requires acceptance of the concrete host operation. [Download 0.2.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.2.0).
+**Use status:** Reads, previews and prepared changes with agent, chat or browser approval are included. Each domain operation requires a matching host integration and acceptance. New proposals remain valid for 30 minutes from creation. [Download 0.3.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.3.0).
 
 [Wiki](https://github.com/deckerweb/deckerweb-abilities/wiki) · [Repository](https://github.com/deckerweb/deckerweb-abilities) · [Documentation](docs/README.md)
 
@@ -31,7 +31,7 @@ Source version **0.3.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 or lat
 
 ## Getting started
 
-Website operators: inspect the host AI/assistant settings and enable only the intended read function. Developers: embed the complete runtime, register the host before `plugins_loaded` and check rights on the concrete target. [Getting started](docs/GETTING-STARTED.md) separates both paths.
+Website operators: inspect the host AI/assistant settings and explicitly enable only the intended functions. Developers: embed the complete runtime, register the host before `plugins_loaded` and check rights on the concrete target. [Getting started](docs/GETTING-STARTED.md) separates both paths.
 
 ## Documentation
 
@@ -102,8 +102,6 @@ Start with [Getting started](docs/GETTING-STARTED.md), the [integration contract
 **New:** Shared native ability registration and authorization for reads, pure previews and separately confirmed changes. Host-bound translations and integration examples.
 
 **Improved:** Local diagnostics distinguish declared exposure from registered REST/MCP visibility, including WPVibe visibility and registration conflicts.
-
-The source version identifies this repository's component code. [Release 0.2.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.2.0) provides the runtime and developer kit. The current production acceptance is limited to the approved read-only host contract; documented write mechanisms require concrete host acceptance.
 
 ## About the project
 

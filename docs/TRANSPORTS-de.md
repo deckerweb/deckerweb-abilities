@@ -53,7 +53,7 @@ Die Runtime wurde mit den Originalen MCP Adapter 0.7.2 und WPVibe 1.25.0 auf Wor
 
 ## Bestätigte Änderungen und Aktivitätsübersicht
 
-Für die Abnahme einer Schreibintegration muss derselbe WordPress-Benutzer den genauen Vorschlag erstellen und persönlich in einer getrennten angemeldeten Browsersitzung bestätigen. Ein Anwendungspasswort allein reicht nicht. Der Assistent gibt die Review-URL weiter und darf das Formular nicht selbst absenden. Siehe [Ablauf](USAGE-de.md) und [technischer Vertrag](INTEGRATION-de.md).
+Der Host legt je Aktion Agenten-, Chat- oder Browsermodus fest. Ausdrücklich freigegebene Agentenänderungen brauchen keine weitere Rückfrage; riskante Chatänderungen benötigen genaue Vorschau und Zustimmung vor Verwendung des confirm_token. Der Browsermodus verwendet review_url und eine getrennte Cookiesitzung. Eine Transportverbindung allein erlaubt weder Schreiben noch Agentenzugang. proposal_id und request_id transportübergreifend erhalten; die ursprüngliche Frist von 30 Minuten bleibt bestehen. Siehe [Agentenänderungen](AGENT-WRITES-de.md) und [Integrationsvertrag](INTEGRATION-de.md).
 
 Der optionale Beispiel-Callback für Aktivität speichert nach Zustimmung höchstens 200 minimale Ereignisse und zeigt nur die letzten 90 Tage. Keine Eingaben oder Zugangsdaten. Entfernt wird beim nächsten Ereignis oder durch ausdrückliche Wartung, nicht automatisch per Zeitsteuerung. Das ist kein vollständiges, parallel schreibsicheres oder manipulationsgeschütztes Auditprotokoll. Speicherung und Aufbewahrung gehören zum Host.
 

@@ -27,7 +27,7 @@ $factory = require __DIR__ . '/abilities-integration/site-option.php';
 $definitions = $factory( $config );
 ```
 
-A read selects public values. A preview calculates projected public values without storing a proposal. A change request creates the standard 30-minute proposal and human review link. Only a separate confirmed apply can store values. The conditional write compares the complete raw option revision and stores an `_ddwa_receipt` with the exact proposal ID and public result **in the same row**. A stale revision cannot overwrite concurrent changes, including changes to hidden fields. Repeated application with the same request ID returns the saved result.
+A read selects public values. A preview calculates projected public values without storing a proposal. A change request creates the standard 30-minute proposal and, in default browser mode, the human review link. Only a separate confirmed apply can store values. The conditional write compares the complete raw option revision and stores an `_ddwa_receipt` with the exact proposal ID and public result **in the same row**. A stale revision cannot overwrite concurrent changes, including changes to hidden fields. Repeated application with the same request ID returns the saved result.
 
 Recovery uses that exact receipt. A lost/replaced receipt produces `indeterminate`, even if the current setting happens to equal the proposed value. It never writes again. Keep the receipt intact in normal host saves for as long as recovery might need it, or use a custom durable receipt store/transaction instead. A later proposal can replace the receipt; if an older interrupted result has not been reconciled, it can remain uncertain. This is safe uncertainty, not guaranteed long-term recovery of every mutation.
 
@@ -36,3 +36,5 @@ Recovery uses that exact receipt. A lost/replaced receipt produces `indeterminat
 Only include a setting in the schema when the host supports changing it through this path. Passwords, tokens, access grants, dangerous maintenance and installation operations need a separate explicit domain design. A generic “write any option” ability is never needed.
 
 Use the [host acceptance guide](HOST-ACCEPTANCE.md) before enabling writes.
+
+Set fixed configuration `confirmation` to `agent`, `chat` or `browser` (default). Agent and chat modes also need the host callback `authorize_agent(name, context)` returning exactly true. Ordinary agent proposals return no review link; chat proposals return confirm_token. All modes use the same fixed 30-minute deadline. See [Agent writes](AGENT-WRITES.md).

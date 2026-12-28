@@ -2,7 +2,7 @@
 
 [Deutsch](HOST-ACCEPTANCE-de.md) · [Documentation](README.md)
 
-The component supplies registration, strict schemas, repeated access checks, pure-preview handling, proposal binding, browser confirmation, single-use application, reconciliation and bounded maintenance. The host supplies the actual supported actions. Embedding the component does not automatically make every admin screen or WordPress function callable.
+The component supplies registration, strict schemas, repeated access checks, pure-preview handling, proposal binding, host-selected agent/chat/browser confirmation, single-use application, reconciliation and bounded maintenance. The host supplies the actual supported actions. Embedding the component does not automatically make every admin screen or WordPress function callable.
 
 ## Inventory functions before implementation
 
@@ -25,7 +25,7 @@ Use a separate read ability for explanations/status. A pure preview calculates t
 1. Register the host before `plugins_loaded`, with feature requirements and a translator. Preserve normal host operation if native abilities or a connector are absent.
 2. Implement opt-in and separate phase grants. The server checks coarse capabilities and the exact object/site/network before calling domain callbacks. Recheck at the actual mutation. Existing permissions remain authoritative.
 3. Validate input, persist only allowlisted non-secret payload, and display exact old/new values, effects and warnings. Revision covers every dependency affecting the change.
-4. Return the review link to the user. The same account must review it in a human-controlled WordPress cookie session. Never implement confirmation as an ability, a tool boolean or a connector self-approval.
+4. Fix `confirmation` per operation. For `agent`, allow the authorized assistant to proceed without another prompt. For `chat`, show the exact preview and ask in chat, then use the bound confirm_token. Both require `authorize_agent` returning exactly true. For `browser`, return review_url and require the same account’s cookie session and CSRF-protected review. A tool boolean is not confirmation. All modes keep the fixed 30-minute expiry from creation.
 5. Retain the same `request_id` through application and retries. The host conditionally mutates the domain and saves durable evidence together. Uncertain outcomes are reconciled without repeating the mutation.
 6. Integrate bounded host maintenance with an explicit maintenance gate. Preserve unresolved executions. Document deactivation/uninstall and receipt retention; shared state of other hosts must survive.
 7. Merge English, German Du and German Sie strings into the host domain. Keep diagnostics and optional activity storage data-minimal.
@@ -48,13 +48,13 @@ This inspects local owned registration, effective exposure and coarse grants. It
 | Access | Anonymous and ungranted accounts denied; own/foreign object; revoked role/grant; distinct sites and networks; direct wrapped callback |
 | Preview | Expected values and effects; no domain/proposal writes; secret fields absent |
 | Proposal | No domain mutation; immutable correct binding; stale state/expiry; bounded payload/rate; new schema rejects unknown fields |
-| Confirmation | Real cookie session and CSRF; consent not preselected; cancel, replay and wrong account denied; application password alone cannot confirm |
+| Confirmation | Per selected mode: explicit agent grant; chat token bound to the exact preview and account, missing/wrong/expired tokens denied; browser cookie session and CSRF, explicit consent and cancellation. No mode or approval downgrade from tool input |
 | Application | Exact confirmed proposal only; conditional comparison; fresh access; concurrent calls produce at most one mutation; request-key replay returns prior result |
 | Failure | Process interruption before/after domain effect; durable proof or explicit uncertainty; no automatic retry; no raw errors/secrets |
 | Lifecycle | Bounded cleanup, unresolved outcomes retained, other hosts untouched; deactivation/uninstall behavior; locale changes |
-| Transport | Native route plus real MCP/WPVibe dispatch, including proposal→browser confirmation→apply→result and cross-transport retries |
+| Transport | Native route plus real MCP/WPVibe dispatch, including the selected agent/chat/browser proposal→apply→result flow and cross-transport retries |
 | Package | Exact final host ZIP, required assets/catalogs and component hashes; PCP and manual security/performance review |
 
-For connector tests, require the exact ability schema and show the actual result. Do not let broad generic tools substitute for a missing domain ability. A connector may offer tools beyond the host's grant. Test the specific client's rendering of `review_url` and return to the same proposal/request after confirmation.
+For connector tests, require the exact ability schema and show the actual result. Do not let broad generic tools substitute for a missing domain ability. A connector may offer tools beyond the host's grant. Test the selected mode in the actual client, including preview and chat agreement or rendering review_url where applicable, and preserve the same proposal/request. Check 601/1799 seconds, denial from 1800 seconds, and unchanged stored expiry of older proposals.
 
 Record component/core/PHP/connector versions, actual test environments and operation-specific gaps. A passed shared-component suite does not replace acceptance of a host's domain commit, cache behavior or external effects. Future Core MCP packaging can replace the transport installation step once available; it cannot replace host definitions, permissions or authentication.

@@ -35,7 +35,7 @@ A write definition additionally provides:
 - `payload_schema`: explicit allowlist of data safe and necessary to persist for this exact proposal. No passwords, tokens or unrelated content.
 - `revision($target, $context)`: fresh authoritative revision string (1–190 bytes), including all dependencies that affect the proposed change.
 - `plan($input, $target, $context)`: returns exactly `payload` and `view`. The component reads the revision before and after planning and rejects a changed baseline.
-- `commit($proposal_id, $immutable, $context)`: conditional domain mutation with an atomic baseline comparison and concrete fresh authorization at the actual write. The immutable record contains `binding`, `revision`, `payload`, `view`, `expires`.
+- `commit($proposal_id, $immutable, $context)`: conditional domain mutation with an atomic baseline comparison and concrete fresh authorization at the actual write. The immutable record contains `binding`, `revision`, `payload`, `view`, `expires`, `confirmation` and an optional `token_hash`.
 - `recover($proposal_id, $immutable, $context)`: reads authoritative durable evidence after interruption; it must never repeat the mutation.
 
 The view has `title`, `changes` (1–50 rows with string `label`, `before`, `after`), `effects` and `warnings` (0–20 strings each). The host supplies human-readable, translated domain text. View strings are escaped and passed through an exact HTML allowlist. Do not expose secret values merely because an administrator can edit them.
@@ -56,19 +56,23 @@ For `host/change`, the component registers:
 
 Creation and reconciliation may write component metadata and are not annotated read-only. Application is conservatively marked destructive, so native WordPress requires DELETE. Read and pure preview abilities are read-only and use GET with native structured `input` parameters. A bridge must discover the actual metadata and implement the native operation; no bridge compatibility is inferred.
 
-Application/result input is exactly `proposal_id` (64 lowercase hexadecimal characters) and `request_id` (32). The caller chooses one request key and retains it for retries of that proposal. Repeated successful/failed application with the same key returns the stored outcome after fresh authorization, without repeating `commit`. Another key, another host/action/principal/site/network, a changed baseline, missing confirmation or expiration is rejected. Expired confirmations cannot begin a new write. Completed results remain queryable during retention after fresh access checks.
+Application/result input uses `proposal_id` (64 lowercase hexadecimal characters) and `request_id` (32). Only chat application accepts the additional `confirm_token`; result lookup and agent/browser application reject it. The caller chooses one request key and retains it for retries of that proposal. Repeated successful/failed application with the same key returns the stored outcome after fresh authorization, without repeating `commit`. Another key, another host/action/principal/site/network, a changed baseline, missing confirmation or expiration is rejected. Expired confirmations cannot begin a new write. Completed results remain queryable during retention after fresh access checks.
 
-## Separate confirmation channel
+## Confirmation mode per operation
 
-The creation response includes `review_url`. The same authorized user opens it in their logged-in WordPress browser session, reviews the exact before/after and effects, explicitly checks consent, then confirms or cancels. Confirmation itself never applies the change. No confirmation ability, REST confirmation endpoint, automatic checkbox or agent-supplied `confirmed=true` is accepted.
+A fixed write definition selects `confirmation`: `agent`, `chat` or `browser` (default). Tool input cannot change this policy. For `agent` and `chat`, the host must also provide `authorize_agent($ability, $context)` returning exactly `true` after explicit opt-in. Missing, non-true or throwing callbacks deny access; existing phase and target rights remain required.
 
-The review channel requires native admin-post, a real logged-in cookie session, no REST/AJAX/XML-RPC/CLI request, current host/object rights, proposal binding and a session-bound CSRF nonce. The pending-to-confirmed transition is atomic. An application-password-only request cannot confirm. Pages are private/no-store and protected against framing.
+- `agent`: The proposal is stored as `confirmed`, without review_url. No domain change occurs yet. The authorized assistant may immediately call `-apply` with the proposal ID and a stable request ID.
+- `chat`: The proposal contains the exact view, expires and confirm_token. The assistant shows the preview and asks for agreement in chat before calling `-apply` with that token and a stable request ID. Only the token hash is stored; it is bound to the immutable proposal, and atomic confirmation binds the request ID. This trusts the authorized agent rather than independently proving a human click.
+- `browser`: The response contains review_url. The same authorized user opens it in their logged-in WordPress cookie session, checks the exact before/after and explicitly consents. Native admin POST, session-bound CSRF nonce and current rights are required; an application password alone cannot confirm in this mode. The assistant must not automate that review page.
 
-This is an authenticated explicit-consent channel, not a biometric proof that a human physically clicked. A client given control of the same authenticated browser session could act as that user. Keep that confirmation session under human control; a deployment that cannot provide that separation must not enable write grants. Arbitrary PHP in the same WordPress process is also outside the component's isolation boundary.
+Confirmation alone changes no domain data. Every mode requires a separate application call. Arbitrary `confirmed=true` is never valid. New proposals and their confirmation remain valid for 30 minutes from creation; reads, confirmations and retries do not renew this deadline. Existing stored deadlines are unchanged. See [Agent writes](AGENT-WRITES.md) for the full delegated workflow.
+
+The trust boundaries differ: browser mode needs a human-controlled session, while chat confirmation trusts the authorized agent to follow the agreed behavior. Arbitrary PHP in the same process is outside component isolation.
 
 ## Storage and lifecycle
 
-All state is site-local and shared across component copies. Proposal keys use `_ddwa_p1_` and random IDs; quota keys use `_ddwa_q1_` and fixed per-host/user hashes. Options are not autoloaded. Reads bypass object caches for security state. At most twenty proposals per minute per host/user/site can be created, with atomic budget reservation. Proposals store only the host-approved payload/view and fixed binding/state/result, not raw input or exception bodies.
+All state is site-local and shared across component copies. New proposal keys use `_ddwa_p3_` and random IDs; existing `_ddwa_p1_` records remain readable; quota keys use `_ddwa_q1_` and fixed per-host/user hashes. Options are not autoloaded. Reads bypass object caches for security state. At most twenty proposals per minute per host/user/site can be created, with atomic budget reservation. Proposals store only the host-approved payload/view and fixed binding/state/result, not raw input or exception bodies.
 
 Confirmation lasts at most 30 minutes from proposal creation. Normal proposal/results retention is one day. Deactivation does not delete data or allow pending writes without an active registered host. There are no automatic cleanup jobs. Hosts may call `$runtime->maintain($host_id, $limit, $cursor)` only from an authorized maintenance lifecycle. Continue through returned cursors until zero; each call scans at most 100 records. Expired ordinary records and expired quotas for that exact host are removed using conditional deletes. Executing/indeterminate records are preserved until reconciled; do not silently discard unresolved outcomes. Other host records and all domain data are preserved, including when other hosts are inactive. There is deliberately no generic all-host uninstall/delete entry point.
 
@@ -80,7 +84,7 @@ Own wrapper denials are `WP_Error('rest_forbidden', …, ['status'=>403])`. Inpu
 
 Maintenance requires a signed-in principal and the additional explicit host callback `maintenance($context)` returning exactly `true`. Without this callback it is denied. The PHP option helpers are not abilities and must not be exposed as an arbitrary option access tool.
 
-A host may supply `requires`, a list selected from `read`, `preview`, `confirmed-apply`. Unknown features and other contract major versions are rejected. Initialization failure removes only known callbacks owned by the failed runtime. One-day retention is an eligibility deadline for maintenance, not an automatic deletion promise; the host must integrate bounded maintenance.
+A host may supply `requires`, a list selected from `read`, `preview`, `confirmed-apply`, `agent-writes`, `chat-confirmation`. Unknown features and other contract major versions are rejected. Initialization failure removes only known callbacks owned by the failed runtime. One-day retention is an eligibility deadline for maintenance, not an automatic deletion promise; the host must integrate bounded maintenance.
 
 
 [MCP Adapter and WPVibe: setup and verification limits](TRANSPORTS.md)

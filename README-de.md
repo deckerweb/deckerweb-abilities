@@ -14,7 +14,7 @@ Die Komponente wird in ein Host-Plugin eingebettet. Sie ist kein eigenständig a
 
 Quellversion **0.3.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 oder höher](LICENSE.txt).
 
-**Einsatzstand:** Die produktive Abnahme gilt für den ausdrücklich freigegebenen rein lesenden Hostvertrag. Vorschau und bestätigte Änderungen sind implementiert und dokumentiert; ihre Verwendung benötigt die Abnahme der jeweiligen Fachoperation im Host. [Download 0.2.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.2.0).
+**Einsatzstand:** Lesen, Vorschau und vorbereitete Änderungen mit Agenten-, Chat- oder Browserfreigabe sind enthalten. Jede Fachoperation benötigt eine passende Hostintegration und Abnahme. Neue Vorschläge gelten 30 Minuten ab Erstellung. [Download 0.3.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.3.0).
 
 [Wiki](https://github.com/deckerweb/deckerweb-abilities/wiki) · [Repository](https://github.com/deckerweb/deckerweb-abilities) · [Dokumentation](docs/README-de.md)
 
@@ -31,7 +31,7 @@ Quellversion **0.3.0** · WordPress **6.9+** · PHP **8.2+** · [GPL v2 oder hö
 
 ## Einstieg
 
-Websitebetreiber: KI-/Assistenzfreigabe im Host prüfen und nur die benötigte Lesefunktion einschalten. Entwickler: vollständige Runtime einbetten, Host vor `plugins_loaded` anmelden und Rechte am konkreten Ziel prüfen. Die [Erste-Schritte-Anleitung](docs/GETTING-STARTED-de.md) führt beide Wege getrennt aus.
+Websitebetreiber: KI-/Assistenzfreigabe im Host prüfen und nur die benötigten Funktionen ausdrücklich freigeben. Entwickler: vollständige Runtime einbetten, Host vor `plugins_loaded` anmelden und Rechte am konkreten Ziel prüfen. Die [Erste-Schritte-Anleitung](docs/GETTING-STARTED-de.md) führt beide Wege getrennt aus.
 
 ## Dokumentation
 
@@ -102,8 +102,6 @@ Unter [Erste Schritte](docs/GETTING-STARTED-de.md), im [Integrationsvertrag](doc
 **Neu:** Gemeinsame native Ability-Registrierung und Autorisierung für Lesen, reine Vorschauen und getrennt bestätigte Änderungen. Hostgebundene Übersetzungen und Integrationsbeispiele.
 
 **Verbessert:** Die lokale Diagnose unterscheidet vorgesehene und registrierte REST-/MCP-Sichtbarkeit, einschließlich WPVibe-Sichtbarkeit und Registrierungskonflikten.
-
-Die Quellversion bezeichnet den Komponentenstand im Repository. [Release 0.2.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.2.0) enthält Runtime und Entwicklerkit. Die aktuelle produktive Abnahme gilt ausschließlich für den freigegebenen rein lesenden Hostvertrag; dokumentierte Schreibverfahren benötigen eine konkrete Host-Abnahme.
 
 ## Zum Projekt
 

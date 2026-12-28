@@ -36,3 +36,5 @@ Der Ergebnisabgleich verwendet diesen exakten Beleg. Fehlt er oder wurde er erse
 Nur tatsächlich über diesen Weg änderbare Einstellungen in das Schema aufnehmen. Passwörter, Tokens, Zugangsfreigaben, gefährliche Wartung und Installationsaktionen benötigen eine eigene ausdrückliche Fachgestaltung. Eine allgemeine Ability zum beliebigen Optionsschreiben ist nicht erforderlich.
 
 Vor Schreibfreigabe den [Leitfaden zur Hostabnahme](HOST-ACCEPTANCE-de.md) verwenden.
+
+Die feste Konfiguration `confirmation` wählt `agent`, `chat` oder `browser` (Standard). Agenten- und Chatmodus benötigen zusätzlich exakt true vom Hostcallback `authorize_agent(name, context)`. Normale Agentenvorschläge liefern keinen Prüflink, Chatvorschläge liefern confirm_token. Alle Modi verwenden dieselbe feste Frist von 30 Minuten. Siehe [Agentenänderungen](AGENT-WRITES-de.md).

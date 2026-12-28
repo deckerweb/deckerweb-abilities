@@ -24,7 +24,7 @@ WPVibe kann sowohl REST-sichtbare als auch MCP-sichtbare Abilities anbieten. Nur
 
 ## Die Bestätigung scheitert
 
-Verwende die genaue Review-URL, denselben WordPress-Benutzer und eine echte angemeldete Browsersitzung. Der Vorschlag muss gültig und unverändert sein. Ein Anwendungspasswort allein, ein abgelaufener Vorschlag, fehlende Zustimmung oder die Sitzung eines anderen Benutzers können nicht bestätigen. Die Freigabeseite nicht automatisieren.
+Hostmodus und aktuelle Rechte prüfen. Agenten-/Chatmodus benötigen zusätzlich die ausdrückliche authorize_agent-Freigabe. Im Chat gilt nur der Token des genauen Vorschlags nach Zustimmung; im Browser sind review_url, dasselbe WordPress-Konto, eine echte Cookiesitzung und CSRF-Prüfung nötig. Die Browserfreigabe nicht automatisieren. Neue Vorschläge laufen nach 30 Minuten ab Erstellung ab; Lesen oder Bestätigen verlängert sie nicht. Alte Vorschläge behalten ihre gespeicherte Frist. Nach Ablauf einen neuen Vorschlag zum aktuellen Zustand erstellen und erneut prüfen.
 
 ## Der Ausgang einer Änderung ist unklar
 

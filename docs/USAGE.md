@@ -14,7 +14,7 @@ A preview is not permission to write. A saved proposal is not an applied change.
 
 ## Current use boundary
 
-The accepted production scope is the explicitly approved **read-only host contract**. Preview and confirmed-change mechanisms are implemented and documented, but their presence in the source is not general production approval for arbitrary write integrations. Each real operation needs host-specific acceptance.
+The component implements reads, pure previews and prepared changes. Each real operation needs host-specific integration and acceptance. The host fixes the confirmation mode: `agent` for ordinary delegated changes, `chat` for risky changes with preview and chat confirmation, or `browser` for separate WordPress review. Agent and chat modes require the additional explicit agent grant. See [Agent writes](AGENT-WRITES.md).
 
 ## Read and explain
 
@@ -22,7 +22,7 @@ Discover the function, read its schema, call it and show the actual result. Trea
 
 ## Confirmed-change protocol
 
-This section explains the implemented API for integration review:
+The following steps describe **browser mode**. Agent and chat modes use the [delegated workflow](AGENT-WRITES.md) without a WordPress backend visit:
 
 1. The assistant asks the host to create a proposal. It contains exact changes, effects, warnings and a 30-minute expiry.
 2. The assistant gives the returned `review_url` to the user. The user opens it personally in WordPress while logged in as the **same account** that created the proposal.

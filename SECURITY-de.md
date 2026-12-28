@@ -8,6 +8,6 @@ Nenne Komponenten- und Hostversion, WordPress-/PHP-Version, betroffene Funktion 
 
 Bei hostspezifischen Berechtigungs- oder Fachfehlern zusätzlich den etablierten privaten Meldeweg des Hosts verwenden. Berechtigungen, Zielvalidierung, tatsächliche Änderung und Wiederherstellung gehören zum Host. Die Komponente isoliert keinen bösartigen PHP-Code innerhalb derselben WordPress-Installation.
 
-0.1.0 bezeichnet den Quellstand dieses Repositorys. [Release 0.1.0](https://github.com/deckerweb/deckerweb-abilities/releases/tag/v0.1.0) ist verfügbar. Die dokumentierte produktive Abnahme gilt ausschließlich für den freigegebenen rein lesenden Hostvertrag; implementierte Vorschau-/Schreibverfahren sind keine allgemeine Freigabe beliebiger Integrationen.
+Version 0.3.0 unterstützt delegierte Agentenänderungen, vorschlagsgebundene Chatbestätigung und Browserbestätigung. Die Vertrauensgrenzen unterscheiden sich; siehe [Agentenänderungen](docs/AGENT-WRITES-de.md). Fachoperationen und aktuelle Berechtigungen benötigen weiterhin eine eigene Hostabnahme.
 
 Für nicht vertrauliche Fehler stehen [Issues](https://github.com/deckerweb/deckerweb-abilities/issues) bereit; Fragen gehören in [Discussions](https://github.com/deckerweb/deckerweb-abilities/discussions).

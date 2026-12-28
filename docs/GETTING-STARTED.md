@@ -64,3 +64,7 @@ This sample reads a **site-local** setting. It does not grant network administra
 ## Verify before enabling
 
 Check authenticated and anonymous calls, missing grants, revoked permissions, foreign objects, site switches and network boundaries. Confirm that a read/preview callback performs no domain writes. A successful registration is not permission to execute. The repository's write example is a contract illustration, not a production-ready migration for every host.
+
+## Enable prepared changes
+
+When the host offers writes, explicitly authorize the intended account and operations. Agent and chat modes also require the host’s separate delegated-agent opt-in; a read grant or application password alone does not grant writes. Ordinary agent changes need no extra confirmation. Risky chat changes require the assistant to show the preview and ask before applying it. Browser mode uses the review link instead. New proposals expire 30 minutes from creation in every mode; follow the stored expires value. See [Agent writes](AGENT-WRITES.md) and [host acceptance](HOST-ACCEPTANCE.md).

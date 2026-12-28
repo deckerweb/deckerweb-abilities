@@ -53,7 +53,7 @@ The runtime has been checked with original MCP Adapter 0.7.2 and WPVibe 1.25.0 o
 
 ## Confirmed changes and activity
 
-For hosts undergoing write-integration acceptance, the same WordPress user must create and personally confirm the exact proposal through a separate logged-in browser session. An application-password-only request cannot confirm. The assistant passes the review URL to the user; it must not submit the form. See [the workflow](USAGE.md) and [technical contract](INTEGRATION.md).
+The host fixes agent, chat or browser mode per operation. Explicitly authorized agent changes need no extra prompt; risky chat changes require the exact preview and agreement before using confirm_token. Browser mode uses review_url and a separate cookie-authenticated review. A transport connection alone does not enable writes or the additional agent grant. Preserve proposal_id and request_id across transports and keep the original 30-minute deadline. See [Agent writes](AGENT-WRITES.md) and [technical contract](INTEGRATION.md).
 
 The optional sample activity callback stores at most 200 minimal events after opt-in and displays only the last 90 days. No inputs or credentials. Removal happens on the next recorded event or explicit maintenance, not automatically on a timer. It is not a complete, concurrent-write-safe or tamper-proof audit log. Its storage and retention belong to the host.
 

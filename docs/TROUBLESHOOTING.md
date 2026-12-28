@@ -24,7 +24,7 @@ WPVibe can expose the union of REST-visible and MCP-visible abilities. Setting o
 
 ## Confirmation fails
 
-Use the exact review URL, the same WordPress user and a genuine logged-in browser session. The proposal must still be valid and unchanged. An application-password-only request, expired proposal, missing consent or another user's session cannot confirm. Do not automate the approval page.
+Check the host-selected mode and current grants. Agent/chat modes require additional authorize_agent approval. Chat requires the token for this exact proposal after agreement; browser mode requires review_url, the same WordPress user, a logged-in cookie session and CSRF validation. Do not automate the browser approval page. New proposals expire after 30 minutes from creation, without renewal through reading or confirmation. Older proposals keep their stored deadline; create a new proposal after expiry and review the current state again.
 
 ## A change outcome is uncertain
 
